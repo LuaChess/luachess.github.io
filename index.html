@@ -600,8 +600,8 @@ body.botg:not(.rvon) #mvh{margin-bottom:-8px}
 @media (max-width:760px){body.botg:not(.rvon) #mv{height:auto}body.botg:not(.rvon) #mvl{flex:none;height:187px}}
 @media (max-width:1358px){body.lobby #mv{height:auto}}
 </style><style id="luaCss"></style><script>try{if(!/[?&]nocss\b/.test(location.search)){const d=JSON.parse(localStorage.getItem('chessStyle')||'null');if(d&&typeof d.css==='string')document.getElementById('luaCss').textContent=d.css}}catch(e){}</script><script>
-/* Christmas days (10 Dec = testing day, remove it for release). Visiting on one of them unlocks the Gingerbread piece skin for good. */
-const XMAS_DAYS=[{month:12,day:10},{month:12,day:25}];
+/* Christmas days: snow and Santa hats are shown from 20 to 25 December. */
+const XMAS_DAYS=[{month:12,day:20},{month:12,day:21},{month:12,day:22},{month:12,day:23},{month:12,day:24},{month:12,day:25}];
 const IS_XMAS=(function(){const n=new Date();return XMAS_DAYS.some(d=>n.getMonth()+1===d.month&&n.getDate()===d.day)})();
 try{if(IS_XMAS)localStorage.setItem('chessGingerbread','1')}catch(e){}
 const GINGER_OK=true;
