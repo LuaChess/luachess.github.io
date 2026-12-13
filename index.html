@@ -3055,7 +3055,7 @@ sv.querySelector('#simVFog').onclick=()=>go(false,false,true);
 /* Fog of War: you only see your half of the board + the squares your pieces can move to. No check; capture the king to win. */
 (()=>{
 const css=document.createElement('style');
-css.textContent='.sq.fog{filter:brightness(.34) saturate(.6)}.pc.fogh{visibility:hidden!important}body.fogw #mvl,body.fogw #mvn{visibility:hidden}';
+css.textContent='.fogcv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none}.pc.fogh{visibility:hidden!important}body.fogw #mvl,body.fogw #mvn{visibility:hidden}';
 document.head.appendChild(css);
 const _lg=legal;let fogBotCol=null,fogKnown=true;
 legal=function(s){if(!fogWar)return _lg(s);const wK=s.b.indexOf('K')>=0,bK=s.b.indexOf('k')>=0;
@@ -3080,10 +3080,30 @@ let m=null;S={...real,b};
 try{m=_am.apply(this,arguments)}finally{S=real;fogBotCol=null;fogKnown=true}
 const ms=legal(real),x=m&&ms.find(y=>y.f===m.f&&y.t===m.t&&(y.p||'')===(m.p||'')&&(y.castle||0)===(m.castle||0)&&!!y.ep===!!m.ep);
 return x||ms[Math.floor(Math.random()*ms.length)]};
+/* drifting mist drawn over the fogged squares, under the pieces */
+const FS=384,fogCv=document.createElement('canvas'),fogMask=document.createElement('canvas');fogCv.className='fogcv';fogCv.width=fogCv.height=FS;fogMask.width=fogMask.height=32;pcs.parentNode.insertBefore(fogCv,pcs);
+const fx=fogCv.getContext('2d'),mx=fogMask.getContext('2d');
+/* seamless cloud texture: layered smooth noise in one colour, density in the alpha channel */
+function puffs(rgb){const c=document.createElement('canvas'),N=256;c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),a=new Float32Array(N*N),ease=t=>t*t*(3-2*t);
+for(let cells=4,amp=.5;cells<=64;cells*=2,amp*=.55){const R=Array.from({length:cells*cells},Math.random),at=(x,y)=>R[(y%cells)*cells+x%cells];
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x*cells/N,v=y*cells/N,i=u|0,j=v|0,s=ease(u-i),t=ease(v-j),top=at(i,j)+(at(i+1,j)-at(i,j))*s,bot=at(i,j+1)+(at(i+1,j+1)-at(i,j+1))*s;a[y*N+x]+=(top+(bot-top)*t)*amp}}
+let lo=9,hi=0;for(const v of a){if(v<lo)lo=v;if(v>hi)hi=v}
+for(let i=0;i<N*N;i++){const d=Math.max(0,(a[i]-lo)/(hi-lo)-.3)/.7;im.data.set([rgb[0],rgb[1],rgb[2],Math.min(255,d*340)],i*4)}
+g.putImageData(im,0,0);return c}
+const LIGHT=puffs([244,247,250]),DARK=puffs([96,108,124]);
+let fogV=null,fogRaf=0,fogT=0;
+function layer(img,size,dx,dy){const ox=((dx%size)+size)%size-size,oy=((dy%size)+size)%size-size;const k=size/img.width;fx.save();fx.translate(ox,oy);fx.scale(k,k);fx.fillStyle=img.pat||(img.pat=fx.createPattern(img,'repeat'));fx.fillRect(-ox/k,-oy/k,FS/k,FS/k);fx.restore()}
+function fogDraw(now){const t=matchMedia('(prefers-reduced-motion: reduce)').matches?0:now/1000;
+mx.clearRect(0,0,32,32);mx.fillStyle='#000';sqs.forEach((d,i)=>{const w=d.offsetWidth;if(!fogV[i]&&w)mx.fillRect(Math.round(d.offsetLeft/w)*4,Math.round(d.offsetTop/d.offsetHeight)*4,4,4)});
+fx.globalCompositeOperation='source-over';fx.clearRect(0,0,FS,FS);fx.fillStyle='#a3adba';fx.fillRect(0,0,FS,FS);
+layer(DARK,420,t*7,t*3);layer(LIGHT,330,-t*11,t*5);layer(LIGHT,230,t*16,-t*4);
+fx.globalCompositeOperation='destination-in';fx.drawImage(fogMask,0,0,FS,FS)}
+function fogLoop(now){if(!fogV){fogRaf=0;return}if(now-fogT>40){fogT=now;fogDraw(now)}fogRaf=requestAnimationFrame(fogLoop)}
+function fogMist(v){fogV=v;fogCv.style.display=v?'block':'none';if(!v)return;fogDraw(performance.now());if(!fogRaf)fogRaf=requestAnimationFrame(fogLoop)}
 let was=false;
 function fogSync(){
 const v=vis();if(!v&&!was)return;was=!!v;
-document.body.classList.toggle('fogw',!!v);
+document.body.classList.toggle('fogw',!!v);fogMist(v);
 sqs.forEach((d,i)=>{d.classList.toggle('fog',!!v&&!v[i]);if(v&&!v[i])d.classList.remove('last')});
 for(let i=0;i<64;i++){const e=els[i];if(e)e.classList.toggle('fogh',!!v&&!v[i])}}
 const _p=paint;paint=function(){const r=_p.apply(this,arguments);fogSync();return r};
