@@ -650,6 +650,13 @@ body.botg:not(.rvon) #mvh{margin-bottom:-8px}
 #live .lvd.up{color:#81b64c}
 #live .lvd.dn{color:#e5534b}
 #live .lvd.fl{color:#898784}
+#live .lvm{display:block;font-size:11px;font-weight:700;white-space:nowrap}
+#live .lvm.up{color:#81b64c}
+#live .lvm.dn{color:#e5534b}
+#live .lpg{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-size:13px;color:#a7a6a2}
+#live .lpg[hidden]{display:none}
+#live .lpg button{background:#3d3a37;border:0;color:#fff;font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;display:flex}
+#live .lpg button:disabled{opacity:.4;cursor:default}
 #live .lm{color:#a7a6a2;font-size:14px;padding:30px 0;text-align:center}
 #live .lm a{color:#a7a6a2;text-decoration:underline}
 @media (max-width:520px){#live .lvr{grid-template-columns:26px 44px minmax(0,1fr) auto;column-gap:10px;padding:8px 12px 8px 8px}#live .lvp{width:44px;height:44px}#live .lvn{font-size:15px}#live .lvt{font-size:18px}}
@@ -3608,9 +3615,11 @@ const cache={},busy={},failed={},searched={};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function shell(){
   if(el.firstChild)return;
-  el.innerHTML='<div class="lw"><div class="lh1"><h1>Live</h1><button class="lrf" id="liveRf" type="button">Refresh</button></div><div class="lsub" id="liveS"></div><div class="ltabs">'+SECS.map((x,i)=>'<button class="ltab" type="button" data-sec="'+i+'">'+x[0]+'</button>').join('')+'</div><div class="ltool"><input class="lq" id="liveQ" type="search" placeholder="Search player or country" autocomplete="off" spellcheck="false"><span class="lcnt" id="liveN"></span></div><div id="liveL"></div><div class="lm" id="liveE" hidden></div><div id="liveX"></div></div>';
+  el.innerHTML='<div class="lw"><div class="lh1"><h1>Live</h1><button class="lrf" id="liveRf" type="button">Refresh</button></div><div class="lsub" id="liveS"></div><div class="ltabs">'+SECS.map((x,i)=>'<button class="ltab" type="button" data-sec="'+i+'">'+x[0]+'</button>').join('')+'</div><div class="ltool"><input class="lq" id="liveQ" type="search" placeholder="Search player or country" autocomplete="off" spellcheck="false"><span class="lcnt" id="liveN"></span></div><div id="liveL"></div><div id="liveM"></div><div class="lm" id="liveE" hidden></div><div id="liveX"></div><div class="lpg" id="liveP" hidden><button type="button" id="livePrev" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="livePn"></span><button type="button" id="liveNext" title="Next page" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>';
   el.querySelector('#liveRf').onclick=()=>load(true);
-  el.querySelectorAll('.ltab').forEach(b=>b.onclick=()=>{sec=+b.dataset.sec;load(false)});
+  el.querySelector('#livePrev').onclick=()=>go(-1);
+  el.querySelector('#liveNext').onclick=()=>go(1);
+  el.querySelectorAll('.ltab').forEach(b=>b.onclick=()=>{sec=+b.dataset.sec;pg=0;load(false)});
   const inp=el.querySelector('#liveQ');inp.value=q;inp.oninput=()=>{q=inp.value;search()};
 }
 async function getHTML(url){
@@ -3623,6 +3632,21 @@ const CTRY={};
 ('ad Andorra;ae United Arab Emirates|UAE;af Afghanistan;ag Antigua and Barbuda;al Albania;am Armenia;ao Angola;ar Argentina;at Austria;au Australia;aw Aruba;az Azerbaijan;ba Bosnia and Herzegovina|Bosnia Herzegovina;bb Barbados;bd Bangladesh;be Belgium;bf Burkina Faso;bg Bulgaria;bh Bahrain;bi Burundi;bj Benin;bm Bermuda;bn Brunei|Brunei Darussalam;bo Bolivia;br Brazil;bs Bahamas;bt Bhutan;bw Botswana;by Belarus;bz Belize;ca Canada;cd DR Congo|Democratic Republic of the Congo|Congo DR;cf Central African Republic;cg Congo|Republic of the Congo;ch Switzerland;ci Ivory Coast|Cote d Ivoire;cl Chile;cm Cameroon;cn China;co Colombia;cr Costa Rica;cu Cuba;cv Cape Verde|Cabo Verde;cw Curacao;cy Cyprus;cz Czech Republic|Czechia;de Germany;dj Djibouti;dk Denmark;dm Dominica;do Dominican Republic;dz Algeria;ec Ecuador;ee Estonia;eg Egypt;er Eritrea;es Spain;et Ethiopia;fi Finland;fj Fiji;fo Faroe Islands;fr France;ga Gabon;gb-eng England;gb-sct Scotland;gb-wls Wales;gb-nir Northern Ireland;gb United Kingdom|Great Britain|UK;gd Grenada;ge Georgia;gg Guernsey;gh Ghana;gi Gibraltar;gm Gambia|The Gambia;gn Guinea;gq Equatorial Guinea;gr Greece;gt Guatemala;gu Guam;gy Guyana;hk Hong Kong|Hong Kong China;hn Honduras;hr Croatia;ht Haiti;hu Hungary;id Indonesia;ie Ireland;il Israel;im Isle of Man;in India;iq Iraq;ir Iran|Islamic Republic of Iran;is Iceland;it Italy;je Jersey;jm Jamaica;jo Jordan;jp Japan;ke Kenya;kg Kyrgyzstan;kh Cambodia;km Comoros;kn Saint Kitts and Nevis|St Kitts and Nevis;kp North Korea;kr South Korea|Korea|Republic of Korea;kw Kuwait;ky Cayman Islands;kz Kazakhstan;la Laos;lb Lebanon;lc Saint Lucia|St Lucia;li Liechtenstein;lk Sri Lanka;lr Liberia;ls Lesotho;lt Lithuania;lu Luxembourg;lv Latvia;ly Libya;ma Morocco;mc Monaco;md Moldova|Republic of Moldova;me Montenegro;mg Madagascar;mk North Macedonia|Macedonia;ml Mali;mm Myanmar;mn Mongolia;mo Macau|Macao;mr Mauritania;ms Montserrat;mt Malta;mu Mauritius;mv Maldives;mw Malawi;mx Mexico;my Malaysia;mz Mozambique;na Namibia;ne Niger;ng Nigeria;ni Nicaragua;nl Netherlands|The Netherlands|Holland;no Norway;np Nepal;nr Nauru;nz New Zealand;om Oman;pa Panama;pe Peru;pg Papua New Guinea;ph Philippines;pk Pakistan;pl Poland;pr Puerto Rico;ps Palestine;pt Portugal;py Paraguay;qa Qatar;ro Romania;rs Serbia;ru Russia|Russian Federation;rw Rwanda;sa Saudi Arabia;sb Solomon Islands;sc Seychelles;sd Sudan;se Sweden;sg Singapore;si Slovenia;sk Slovakia;sl Sierra Leone;sm San Marino;sn Senegal;so Somalia;sr Suriname;ss South Sudan;st Sao Tome and Principe;sv El Salvador;sy Syria;sz Eswatini|Swaziland;td Chad;tg Togo;th Thailand;tj Tajikistan;tl Timor-Leste|East Timor;tm Turkmenistan;tn Tunisia;to Tonga;tr Turkey|Turkiye;tt Trinidad and Tobago;tw Chinese Taipei|Taiwan;tz Tanzania;ua Ukraine;ug Uganda;us United States of America|United States|USA;uy Uruguay;uz Uzbekistan;vc Saint Vincent and the Grenadines|St Vincent and the Grenadines;ve Venezuela;vg British Virgin Islands;vi US Virgin Islands|United States Virgin Islands;vn Vietnam|Viet Nam;vu Vanuatu;ws Samoa;xk Kosovo;ye Yemen;za South Africa;zm Zambia;zw Zimbabwe').split(';').forEach(x=>{const k=x.indexOf(' ');x.slice(k+1).split('|').forEach(n=>{CTRY[norm(n)]=x.slice(0,k)})});
 const ini=n=>{const p=String(n).split(',').map(t=>t.trim());return ((p[1]||'').charAt(0)+(p[0]||'').charAt(0))||String(n).charAt(0)};
 function flagHTML(p){const c=CTRY[norm(p.country||'')];const src=c?'https://flagcdn.com/w40/'+c+'.png':p.flag;if(!src)return '';return '<img class="lvf" src="'+esc(src)+'"'+(c?' srcset="https://flagcdn.com/w80/'+c+'.png 2x"':'')+' alt="" loading="lazy" referrerpolicy="no-referrer">'}
+function moveOf(tds,cells,ni){
+  for(let k=0;k<ni;k++){
+    const m=cells[k].match(/([↑▲⬆⇧↓▼⬇⇩])\s*(\d+)/);
+    if(m)return ('↑▲⬆⇧'.indexOf(m[1])>=0?1:-1)*+m[2];
+  }
+  for(let k=1;k<ni;k++){
+    const m=cells[k].match(/^([+\-−]?)\s*(\d+)$/);if(!m)continue;
+    if(m[1])return (m[1]==='+'?1:-1)*+m[2];
+    const h=tds[k].outerHTML;
+    if(/(?:\b|_|-)(?:up|rise)(?:\b|_|-)/i.test(h))return +m[2];
+    if(/(?:\b|_|-)(?:down|fall)(?:\b|_|-)/i.test(h))return -m[2];
+  }
+  return 0;
+}
+const moveHTML=n=>n?'<span class="lvm '+(n>0?'up':'dn')+'" title="'+(n>0?'Up ':'Down ')+Math.abs(n)+(Math.abs(n)===1?' place':' places')+'">'+(n>0?'▲':'▼')+Math.abs(n)+'</span>':'';
 function parse(html){
   const d=new DOMParser().parseFromString(html,'text/html'),res=[],seen=new Set();
   const abs=u=>{try{return new URL(u,BASE).href}catch(e){return ''}};
@@ -3645,7 +3669,8 @@ function parse(html){
     const photoI=imgs.find(i=>!isFlag(i)&&!(ci>=0&&tds[ci].contains(i)));
     const flagI=ci>=0?tds[ci].querySelector('img'):imgs.find(isFlag);
     const dm=(cells[ri+1]||'').replace(/[−–—]/g,'-').match(/^([+-])\s*(\d+(?:\.\d+)?)$/);
-    res.push({name,title:(cells.find(t=>/^(?:GM|IM|FM|CM|WGM|WIM|WFM|WCM)$/.test(t))||''),rating:parseFloat(cells[ri]),photo:photoI?srcOf(photoI):'',country,flag:flagI?srcOf(flagI):'',delta:dm?(dm[1]==='-'?-1:1)*parseFloat(dm[2]):0,live:cells.slice(0,Math.max(ni,0)).some(t=>/^live$/i.test(t))});
+    const move=moveOf(tds,cells,ni);
+    res.push({move,name,title:(cells.find(t=>/^(?:GM|IM|FM|CM|WGM|WIM|WFM|WCM)$/.test(t))||''),rating:parseFloat(cells[ri]),photo:photoI?srcOf(photoI):'',country,flag:flagI?srcOf(flagI):'',delta:dm?(dm[1]==='-'?-1:1)*parseFloat(dm[2]):0,live:cells.slice(0,Math.max(ni,0)).some(t=>/^live$/i.test(t))});
   });
   res.sort((x,y)=>y.rating-x.rating);
   return res;
@@ -3654,8 +3679,8 @@ const FED={};
 'AFG af ALB al ALG dz AND ad ANG ao ANT ag ARG ar ARM am ARU aw AUS au AUT at AZE az BAH bs BAN bd BAR bb BDI bi BEL be BER bm BHU bt BIH ba BIZ bz BLR by BOL bo BOT bw BRA br BRN bh BRU bn BUL bg BUR bf CAF cf CAM kh CAN ca CAY ky CGO cg CHA td CHI cl CHN cn CIV ci CMR cm COD cd COL co COM km CPV cv CRC cr CRO hr CUB cu CYP cy CZE cz DEN dk DJI dj DMA dm DOM do ECU ec EGY eg ENG gb-eng ERI er ESA sv ESP es EST ee ETH et FAI fo FIJ fj FIN fi FRA fr GAB ga GAM gm GCI gg GEO ge GEQ gq GER de GHA gh GRE gr GRN gd GUA gt GUM gu GUY gy HAI ht HKG hk HON hn HUN hu INA id IND in IOM im IRI ir IRL ie IRQ iq ISL is ISR il ISV vi ITA it IVB vg JAM jm JCI je JOR jo JPN jp KAZ kz KEN ke KGZ kg KOR kr KOS xk KSA sa KUW kw LAO la LAT lv LBA ly LBN lb LBR lr LCA lc LES ls LIE li LTU lt LUX lu MAC mo MAD mg MAR ma MAS my MAW mw MDA md MDV mv MEX mx MGL mn MKD mk MLI ml MLT mt MNC mc MNE me MOZ mz MRI mu MTN mr MYA mm NAM na NCA ni NED nl NEP np NGR ng NIG ne NOR no NRU nr NZL nz OMA om PAK pk PAN pa PAR py PER pe PHI ph PLE ps PLW pw PNG pg POL pl POR pt PUR pr QAT qa ROU ro RSA za RUS ru RWA rw SCO gb-sct SEN sn SEY sc SGP sg SKN kn SLE sl SLO si SMR sm SOL sb SOM so SRB rs SRI lk SSD ss STP st SUD sd SUI ch SUR sr SVK sk SWE se SWZ sz SYR sy TAN tz TGA to TJK tj TKM tm TLS tl TOG tg TPE tw TTO tt TUN tn TUR tr UAE ae UGA ug UKR ua URU uy USA us UZB uz VAN vu VEN ve VIE vn VIN vc WLS gb-wls YEM ye ZAM zm ZIM zw'.split(' ').forEach((c,i,a)=>{if(!(i%2))FED[c]=a[i+1]});
 function fedName(f){const c=FED[f];if(!c)return f==='FID'?'FIDE':f||'';const h={'gb-eng':'England','gb-sct':'Scotland','gb-wls':'Wales'}[c];if(h)return h;try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c.toUpperCase())}catch(e){return f}}
 const key=(name,iso)=>String(name).split(/[\s,]+/).map(norm).sort().join('')+'|'+(iso||'');
-function row(rank,cls,name,photo,flag,country,extra,rating,dl,title){
-  return '<div class="lvr" data-s="'+esc((name+' '+country).toLowerCase())+'"><span class="lvk'+cls+'">'+esc(rank)+'</span><span class="lvp" data-i="'+esc(ini(name))+'">'+(photo?'<img src="'+esc(photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(ini(name)))+'</span><span class="lvi"><span class="lvn">'+(title?'<span class="lvb">'+esc(title)+'</span>':'')+esc(name)+'</span><span class="lvc">'+flag+(country?'<span class="lvy">'+esc(country)+'</span>':'')+extra+'</span></span><span class="lve"><b class="lvt">'+rating+'</b>'+dl+'</span></div>';
+function row(rank,cls,name,photo,flag,country,extra,rating,dl,title,mv){
+  return '<div class="lvr" data-s="'+esc((name+' '+country).toLowerCase())+'"><span class="lvk'+cls+'">'+esc(rank)+(mv||'')+'</span><span class="lvp" data-i="'+esc(ini(name))+'">'+(photo?'<img src="'+esc(photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(ini(name)))+'</span><span class="lvi"><span class="lvn">'+(title?'<span class="lvb">'+esc(title)+'</span>':'')+esc(name)+'</span><span class="lvc">'+flag+(country?'<span class="lvy">'+esc(country)+'</span>':'')+extra+'</span></span><span class="lve"><b class="lvt">'+rating+'</b>'+dl+'</span></div>';
 }
 function draw(){
   shell();
@@ -3664,7 +3689,7 @@ function draw(){
   el.querySelectorAll('.ltab').forEach((b,i)=>b.classList.toggle('on',i===sec));
   if(d)L.innerHTML=d.list.map((p,i)=>{
     const dl=p.delta?'<span class="lvd '+(p.delta>0?'up':'dn')+'">'+(p.delta>0?'+':'−')+Math.abs(p.delta).toFixed(1)+'</span>':'<span class="lvd fl">–</span>';
-    return row(i+1,i<3?' g'+(i+1):'',p.name,p.photo,flagHTML(p),p.country,p.live?'<span class="lvl">LIVE</span>':'',p.rating.toFixed(1),dl,p.title||'');
+    return row(i+1,i<3?' g'+(i+1):'',p.name,p.photo,flagHTML(p),p.country,p.live?'<span class="lvl">LIVE</span>':'',p.rating.toFixed(1),dl,p.title||'',moveHTML(p.move));
   }).join('');
   else if(failed[sec])L.innerHTML='<div class="lm">Couldn’t load the live ratings from 2700chess.com right now.<br><br><a href="'+BASE+SECS[sec][1]+'" target="_blank" rel="noopener">Open 2700chess.com</a></div>';
   else L.innerHTML='<div class="lm">Loading live ratings…</div>';
@@ -3674,6 +3699,63 @@ const RK={},rq=[],rdone={};let rrun=0,rrt=0;
 async function rone(p){const u='https://ratings.fide.com/profile/'+p.id,L=[u,'https://proxy.cors.dev/'+u,'https://corsproxy.io/?'+encodeURIComponent(u),'https://api.allorigins.win/raw?url='+encodeURIComponent(u),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),'https://thingproxy.freeboard.io/fetch/'+u];for(const x of L){try{const r=await fetch(x);if(!r.ok)continue;const t=new DOMParser().parseFromString(await r.text(),'text/html').body.textContent.replace(/\s+/g,' '),m=t.match(/World Rank\s*Active players\s*(\d+)\s*All players\s*(\d+)/i);if(m){RK[p.id]=+m[1]>0?+m[1]:+m[2];return}}catch(e){}}RK[p.id]=0}
 function rpump(){while(rrun<3&&rq.length){const p=rq.shift();rrun++;rone(p).then(()=>{rrun--;clearTimeout(rrt);rrt=setTimeout(()=>{if(open)apply()},200);rpump()})}}
 function rkFill(L){L.forEach(p=>{if(!p.id||RK[p.id]!==undefined||rdone[p.id])return;rdone[p.id]=1;rq.push(p)});rpump()}
+const PER=30,more={};
+let pg=0;
+function moreFor(k){return k>2?null:more[k]||(more[k]={list:[],ids:new Set(),next:1,done:false,busy:false,fail:false})}
+function parseMore(html,tc){
+  const d=new DOMParser().parseFromString(html,'text/html'),res=[];
+  d.querySelectorAll('tr').forEach(r=>{
+    const a=r.querySelector('a.player-intro__name'),m=a&&(a.getAttribute('href')||'').match(/\/fide\/(\d+)/);
+    if(!m)return;
+    const n=a.cloneNode(true),t=n.querySelector('.utitle');
+    const title=t?t.textContent.trim():'';if(t)t.remove();
+    const fed=r.querySelector('.player-intro__fed'),img=r.querySelector('img.fide-players__photo'),fi=fed&&fed.querySelector('img'),td=r.querySelectorAll('td')[{standard:1,rapid:2,blitz:3}[tc]];
+    const src=i=>{const u=i&&(i.getAttribute('src')||i.getAttribute('data-src'));try{return u?new URL(u,'https://lichess.org/').href:''}catch(e){return ''}};
+    res.push({id:m[1],name:n.textContent.replace(/\s+/g,' ').trim(),title,country:fed?fed.textContent.replace(/\s+/g,' ').trim():'',photo:src(img),flag:src(fi),rating:td?td.textContent.trim():''});
+  });
+  return res;
+}
+async function fillMore(k,need){
+  const x=moreFor(k),d=cache[k];
+  if(!x||!d||x.busy||x.done||x.fail||d.list.length+x.list.length>=need)return;
+  x.busy=true;
+  const tc=SECS[k][2],have=new Set(d.list.map(p=>tkey(p.name)));
+  try{
+    while(more[k]===x&&!x.done&&d.list.length+x.list.length<need){
+      const L=parseMore(await getHTML('https://lichess.org/fide?page='+x.next+'&order='+tc),tc);
+      if(!L.length){if(x.next===1)throw new Error('parse');x.done=true;break}
+      L.forEach(p=>{if(!x.ids.has(p.id)&&!have.has(tkey(p.name))){x.ids.add(p.id);x.list.push(p)}});
+      x.next++;if(x.next>100)x.done=true;
+    }
+  }catch(e){x.fail=true}
+  x.busy=false;
+  if(open&&sec===k&&more[k]===x)apply();
+}
+function go(step){
+  pg=Math.max(0,pg+step);
+  const x=moreFor(sec);if(x)x.fail=false;
+  apply();el.scrollTop=0;
+}
+function paginate(f){
+  const M=el.querySelector('#liveM'),P=el.querySelector('#liveP'),d=cache[sec];
+  const rows=el.querySelectorAll('#liveL .lvr');
+  if(f||!d){M.innerHTML='';P.hidden=true;return ''}
+  const x=moreFor(sec),base=d.list.length,total=base+(x?x.list.length:0),open_=!!x&&!x.done;
+  if(!open_)pg=Math.min(pg,Math.max(0,Math.ceil(total/PER)-1));
+  const from=pg*PER,to=from+PER;
+  rows.forEach((r,i)=>{r.style.display=i>=from&&i<to?'':'none'});
+  const part=x?x.list.slice(Math.max(0,from-base),Math.max(0,to-base)):[];
+  M.innerHTML=part.map((p,i)=>row(Math.max(from,base)+i+1,'',p.name,p.photo,flagHTML({country:p.country,flag:p.flag}),p.country,'',esc(p.rating||'–'),'<span class="lvd fl">FIDE</span>',p.title)).join('');
+  P.hidden=!open_&&total<=PER;
+  el.querySelector('#livePn').textContent='Page '+(pg+1);
+  el.querySelector('#livePrev').disabled=pg===0;
+  el.querySelector('#liveNext').disabled=!(total>to||(open_&&total>=to));
+  if(open_&&total<to){
+    if(x.fail)return 'Couldn’t load more players right now. Go back a page, then forward to try again.';
+    fillMore(sec,to);return 'Loading more players…';
+  }
+  return '';
+}
 function apply(){
   const f=q.trim().toLowerCase(),N=el.querySelector('#liveN'),E=el.querySelector('#liveE'),X=el.querySelector('#liveX'),seen=new Set();
   let n=0;
@@ -3692,7 +3774,7 @@ function apply(){
       if(!n)msg='No players match your search.';
     }
   }else if(f&&!n&&cache[sec])msg='Type at least 3 letters to search all FIDE players.';
-  X.innerHTML=out;E.textContent=msg;E.hidden=!msg;
+  X.innerHTML=out;const pm=paginate(f);if(pm)msg=pm;E.textContent=msg;E.hidden=!msg;
   N.textContent=cache[sec]||n?n+(n===1?' player':' players'):'';
 }
 function search(){
@@ -3714,7 +3796,7 @@ function tpump(){while(trun<4&&tq.length){const p=tq.shift();trun++;tone(p).then
 function fillTitles(k){const d=cache[k];if(!d)return;d.list.forEach(p=>{const t=TT[tkey(p.name)];if(t&&!p.title)p.title=t});d.list.forEach(p=>{if(p.title||p.tq)return;p.tq=1;tq.push(p)});tpump()}
 async function load(force){
   const k=sec;
-  if(force){delete cache[k];delete searched[q.trim().toLowerCase()]}
+  if(force){delete more[k];pg=0;delete cache[k];delete searched[q.trim().toLowerCase()]}
   failed[k]=false;
   if(cache[k]||busy[k]){draw();return}
   busy[k]=true;draw();if(force)search();
