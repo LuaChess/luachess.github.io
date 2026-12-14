@@ -612,20 +612,47 @@ body.botg:not(.rvon) #mvh{margin-bottom:-8px}
 @media (max-width:1358px){body.lobby #mv{height:auto}}
 </style><style>
 #live{position:fixed;inset:var(--sbt) 0 0 var(--sb);z-index:60;background:#302e2b;overflow-y:auto;display:none}
-#live .lw{width:min(94vw,640px);margin:0 auto;padding:20px 0 40px;box-sizing:border-box}
-#live .lh1{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-#live h1{font-size:24px;margin:0;flex:1}
+#live .lw{width:min(94vw,720px);margin:0 auto;padding:24px 0 48px;box-sizing:border-box}
+#live .lh1{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+#live h1{font-size:26px;margin:0;flex:1;display:flex;align-items:center;gap:10px}
 #live .lsub{font-size:13px;color:#a7a6a2;margin-bottom:16px}
 #live .lsub a{color:#a7a6a2}
-#live .lrf{background:#3d3a37;border:0;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer}
+#live .lrf{background:#3d3a37;border:0;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
 #live .lrf:hover{background:#4b4847}
-#live .lr{display:flex;align-items:center;gap:12px;background:#262421;border-radius:6px;padding:8px 12px;margin-bottom:6px}
-#live .lk{width:30px;text-align:right;color:#a7a6a2;font-size:13px;font-weight:700;flex:none;font-variant-numeric:tabular-nums}
-#live .lp{width:44px;height:44px;border-radius:6px;background:#4b4847;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;color:#a7a6a2;font-weight:700;font-size:15px;overflow:hidden}
-#live .lp img{width:100%;height:100%;object-fit:cover;display:block}
-#live .ln{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#live .le{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+#live .ltool{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#live .lq{flex:1;min-width:0;box-sizing:border-box;background:#262421;border:1px solid #3d3a37;color:#fff;font:inherit;font-size:14px;padding:10px 14px;border-radius:8px;outline:0}
+#live .lq::placeholder{color:#898784}
+#live .lq:focus{border-color:#3b82f6}
+#live .ltabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+#live .ltab{flex:1;background:#262421;border:0;color:#a7a6a2;font:inherit;font-size:13px;font-weight:600;padding:9px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#live .ltab.on{background:#3b82f6;color:#fff}
+#live .lsec{font-size:13px;font-weight:700;color:#a7a6a2;margin:18px 0 8px}
+#live .lcnt{font-size:13px;color:#a7a6a2;white-space:nowrap}
+#live .lvr{display:grid;grid-template-columns:34px 52px minmax(0,1fr) auto;align-items:center;column-gap:14px;background:#262421;border-radius:10px;padding:10px 16px 10px 10px;margin-bottom:8px}
+#live .lvr:hover{background:#2b2926}
+#live .lvk{text-align:center;color:#a7a6a2;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+#live .lvk.sm{font-size:11px;letter-spacing:-.3px;white-space:nowrap}
+#live .lvk.g1{color:#e6b422}
+#live .lvk.g2{color:#c3c8d0}
+#live .lvk.g3{color:#cd7f32}
+#live .lvp{width:52px;height:52px;border-radius:10px;background:#4b4847;display:flex;align-items:center;justify-content:center;color:#a7a6a2;font-weight:700;font-size:16px;overflow:hidden}
+#live .lvp img{width:100%;height:100%;object-fit:cover;display:block}
+#live .lvi{min-width:0;display:flex;flex-direction:column;gap:5px}
+#live .lvn{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#live .lvb{display:inline-block;background:#b33430;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:3px 5px;border-radius:4px;margin-right:6px;vertical-align:1px}
+#live .lvc{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#a7a6a2}
+#live .lvf{width:22px;height:16px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+#live .lvy{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#live .lvl{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:#3b82f6;color:#fff}
+#live .lve{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+#live .lvt{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+#live .lvd{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#live .lvd.up{color:#81b64c}
+#live .lvd.dn{color:#e5534b}
+#live .lvd.fl{color:#898784}
 #live .lm{color:#a7a6a2;font-size:14px;padding:30px 0;text-align:center}
+#live .lm a{color:#a7a6a2;text-decoration:underline}
+@media (max-width:520px){#live .lvr{grid-template-columns:26px 44px minmax(0,1fr) auto;column-gap:10px;padding:8px 12px 8px 8px}#live .lvp{width:44px;height:44px}#live .lvn{font-size:15px}#live .lvt{font-size:18px}}
 </style><style id="luaCss"></style><script>try{if(!/[?&]nocss\b/.test(location.search)){const d=JSON.parse(localStorage.getItem('chessStyle')||'null');if(d&&typeof d.css==='string')document.getElementById('luaCss').textContent=d.css}}catch(e){}</script><script>
 /* Christmas days (10 Dec = testing day, remove it for release). Visiting on one of them unlocks the Gingerbread piece skin for good. */
 const XMAS_DAYS=[{month:12,day:10},{month:12,day:25}];
@@ -1353,7 +1380,7 @@ function applyPieces(){if(simOpen)simAv();document.body.classList.toggle('blind'
 botPic();if(!myPic)showPic();updInfo();if(profOpen)renderProfile();{const hb=homeEl.querySelector('.hbd');if(hb)hb.innerHTML=homeBoard()}}
 const SETICO={board:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/><path d="M3 3h9v9H3zM12 12h9v9h-9z"/>',pieces:'<circle cx="12" cy="7" r="3"/><path d="M10 21l1-8h2l1 8M8.5 13h7M7 21h10"/>',mate:'<path d="M4 19h16M5 19L3 7l5 4 4-6 4 6 5-4-2 12"/>',move:'<path d="M5 12h14M13 6l6 6-6 6"/>',sound:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',check:'<path d="M12 3v10M8 8l4 5 4-5"/><circle cx="12" cy="18" r="2"/>',game:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',font:'<path d="M4 20L10 5l6 15M6.5 14h7M17 9h4M19 9v11"/>',style:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>'};
 /* settings > Style: custom CSS + preset styles (the original look is the "Default" preset) */
-const STY_T="html,body{background:@bg@;color:@t1@}\n.av{background:@hov@}\n.elo{color:@t3@}\n.pen{color:@t3@}\n.pen:hover{color:@t1@}\n.rk{color:@t1@}\n#tabs a{color:@t3@}\n#tabs a:hover{color:@t1@}\n#tabs a.on{background:@bord@;color:@t1@}\n.clk{background:@surf@;color:@t3@}\n.clk.on{color:@surf@}\n#toast{background:@surf@;color:@t1@}\n#prof{background:@bg@}\n.back{color:@t3@}\n.back:hover{color:@t1@}\n.pav2{background:@hov@}\n.psn{color:@t3@}\n.rc,.sc{background:@surf@}\n.rl{color:@t3@}\n.sc span{color:@t3@}\n.gr{background:@surf@}\n.gs{color:@t3@}\n.ge{color:@t3@;background:@surf@}\n.nm{background:@surf@;color:@t1@;border:1px solid @acc@}\n.caps{color:@t3@}\n.rnd,#rs{color:@t3@}\n#rs:hover{color:@t1@}\n.mo{background:@bg@;color:@t2@}\n.mo small{color:@t4@}\n.mo:hover{background:@line@}\n.mo.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.mo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.card{background:@surf@}\n.pav{background:@hov@}\n.pe{color:@t3@}\n.vsx{color:@t3@}\n#sub{color:@t3@}\n#next{border-bottom:3px solid @accd@;background:@acc@}\n#next:hover{background:@acch@}\n#ovx{background:@bord@;color:@t3@}\n#ovx:hover{background:@hov@;color:@t1@}\n#nxt{border-bottom:3px solid @accd@;background:@acc@}\n#nxt:hover{background:@acch@}\n#setpg{background:@bg@}\n.spw h1{color:@t1@}\n.stn{background:@surf@;border:1px solid @bord@}\n.stn a{color:@t3@}\n.stn a:hover{color:@t1@;background:@bg@}\n.stn a.on{color:@t1@;background:@bord@}\n.spc h2{color:@t4@}\n.spc h2::after{background:@bord@}\n.sr{background:@surf@;border:1px solid @bord@;color:@t2@}\n.sr:hover{background:@alt@;border-color:@hov@}\n.sr:hover .sn b{color:@t1@}\n.sr .sp.i{color:@t4@}\n.sr.on .sp.i{color:@t1@}\n.sr .sn b{color:@t2@}\n.sr .sn small{color:@t4@}\n.sr.on{background:@accbg2@;border-color:@acc@;box-shadow:0 0 0 1px @acc@ inset}\n.sr.on .sn b{color:@t1@}\n.sr.on .sn small{color:@accsm@}\n.sr.on .rd{border-color:@acc@}\n.sr.on .rd::after{background:@acc@}\n.fps{background:@deep@;border-color:@bord@;color:@t1@}\n.fpc.on .fps{background:@acc@;border-color:@acc@}\n.fpt{background:@deep@;color:@t2@}\n.fvc{border-color:@bord@;color:@t2@}\n.fvc:hover{background:@bord@;color:@t1@}\n.fvc.on,.fvc.on:hover{background:@acc@;border-color:@acc@;color:#fff}\n.sr.cl input{border:2px solid @bord@}\n.st{color:@acch@}\n.bo,.po{background:@bg@;color:@t2@}\n.bo:hover,.po:hover{background:@line@}\n.bo.on,.po.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.po.on::after,.bo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E\") center/10px no-repeat}\n.cp2{background:@bg@;color:@t2@}\n.pcard{background:@surf@}\n.popt{background:@bord@;color:@t2@}\n.popt:hover{background:@acc@}\n#mv{background:@surf@}\n#mvh{border-bottom:1px solid @line@;background:@alt@}\n#mvh svg{stroke:@t3@}\nbody.botg:not(.rvon) #bdlg{background:@surf@}\nbody.botg:not(.rvon) #mvl{background:@surf@}\n#lby .lh{border-bottom:1px solid @line@;background:@alt@}\n#lby .lc{background:@hov@;border-color:@line@}\n#lby .lc:hover{background:@line@}\n#mvl{scrollbar-color:@hov@ transparent}\n#mvl::-webkit-scrollbar-thumb{background:@hov@}\n.mr:nth-child(even){background:@alt@}\n.mr i{color:@t4@}\n.mr b.cur{background:@cur@;color:@t1@}\n.mre{color:@t4@}\n#side{background:@surf@;border-right:1px solid @line@}\n#nav a{color:@t3@}\n#nav a:hover{background:@bg@;color:@t1@}\n#nav a.on{background:@bord@;color:@t1@}\n#sp{background:@bg@;color:@t1@}\n#sp:hover{background:@line@}\n#sp.on{background:@bord@}\n.spa{background:@hov@}\n.sps{color:@t3@}\n.spr{color:@t3@}\n#home{background:@bg@}\n.hk{color:@acch@}\n.hero p{color:@t2@}\n.hb{border-bottom:3px solid @accd@;background:@acc@}\n.hb:hover{background:@acch@}\n.hb.o{background:@bord@;border-bottom-color:@alt@}\n.hb.o:hover{background:@hov@}\n.hs .sub{color:@t3@}\n.tm{background:@surf@;color:@t1@}\n.tm:hover{background:@alt@}\n.tm.on{border-color:@acc@}\n.tm .tn{color:@t2@}\n.tm .tr{color:@t3@}\n.lr{background:@surf@}\n.lr.on{border-color:@acc@}\n.lr .t{color:@t3@}\n#home .mo{background:@surf@}\n#home .mo:hover{background:@alt@}\n#home .mo.on{background:@accbg@}\n.hf p{color:@t2@}\n.hf a{color:@acch@}\n.hfoot{border-top:1px solid @line@;color:@t4@}\n@media (max-width:760px){#side{border-bottom:1px solid @line@}}\n#admb{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n#admab{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n.ph{background:@surf@}\n.pw .back:hover{background:@surf@}\n.pst span{color:@t2@;background:@bg@}\n.rc.on{border-color:@acc@}\n.rg{color:@t4@}\n.rec{background:@surf@}\n.rech span{color:@t3@}\n.rech span em{color:@t1@}\n.bar3{background:@bord@}\n.leg{color:@t3@}\n.leg b{color:@t1@}\n.ftabs a{color:@t3@;background:@surf@}\n.ftabs a:hover{color:@t1@}\n.ftabs a.on{background:@acc@}\n.gr:hover{background:@alt@}\n#cons{background:@deep@;border-top:1px solid @line@}\n#cons p{color:@t2@}\n#cons ul{color:@t2@}\n#cons .cc2{border-left:1px solid @line@}\n#cons button{background:@acc@;border-bottom:3px solid @accd@}\n#cons button:hover{background:@acch@}\n#cons button.rj{background:@bord@;border-bottom-color:@alt@}\n#cons button.rj:hover{background:@hov@}\n@media (max-width:900px){#cons .cc2{border-top:1px solid @line@}}\n#cons .rm{color:@acch@}\n*{scrollbar-color:@hov@ transparent}\n#nf{background:@bg@}\n.nfs{color:@t3@}\n::-webkit-scrollbar-thumb{background:@hov@}\n::-webkit-scrollbar-thumb:hover{background:@thumbh@}\n.rvbtn{background:@bord@;color:@t3@}\n.rvbtn:hover{background:@hov@;color:@t1@}\n#rvbar{border-bottom:1px solid @line@;background:@alt@}\n#rvt{color:@t3@}\n#rvn{color:@t3@}\nbody.rvon #mvl .mr b[data-i]:not(.cur):hover{background:@line@}\n.tgr{background:@bg@}\n.tgr:hover{background:@line@}\n.tgr b{color:@t1@}\n.tgr small{color:@t4@}\n.tgs{background:@hov@}\n.tgs.on{background:@acc@}\n.so{background:@bg@;color:@t2@}\n.so small{color:@t4@}\n.so:hover{background:@line@}\n.so.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.so.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.sw{background:@surf@}\n.so.on .sw{background:@accbg2@}\n.sw i{background:@t4@}\n.so.on .sw i{background:@acch@}\n.simb:hover{color:@t1@;background:@bord@}\n.cssw textarea{background:@surf@;color:@t2@;border:1px solid @bord@}\n.cssw textarea:focus{border-color:@acc@}\n.cssb button{border:1px solid @bord@;background:@surf@;color:@t2@}\n.cssb button:hover{background:@bord@;color:@t1@}\n.cssb button.pr{background:@acc@;border-color:@acc@;border-bottom:3px solid @accd@}\n.cssb button.pr:hover{background:@acch@}\n.cssw small{color:@t4@}\n.rptb:hover{color:@t1@}\n#rpt .rpc{background:@surf@;border:1px solid @bord@}\n#rpt h3{color:@t1@}\n#rpt .rps{color:@t3@}\n#rpt label.rpo{color:@t2@}\n#rpt label.rpo:hover{background:@line@}\n#rpt label.rpo input{accent-color:@acc@}\n#rpt textarea{background:@bg@;color:@t2@;border:1px solid @bord@}\n#rpt .rpb button{background:@bord@;color:@t1@}\n#rpt .rpb button:hover{background:@hov@}\n#rpt .rpb button.rpgo{background:@acc@;border-bottom:3px solid @accd@}\n#rpt .rpb button.rpgo:hover{background:@acch@}\n#rpt .rpd svg{stroke:@acc@}\n#live{background:@bg@;color:@t1@}\n#live .lsub,#live .lsub a,#live .lk,#live .lm,#live .lm a{color:@t3@}\n#live .lrf{background:@bord@;color:@t1@}\n#live .lrf:hover{background:@hov@}\n#live .lr{background:@surf@}\n#live .lp{background:@hov@;color:@t3@}\n#live .ln,#live .le{color:@t1@}";
+const STY_T="html,body{background:@bg@;color:@t1@}\n.av{background:@hov@}\n.elo{color:@t3@}\n.pen{color:@t3@}\n.pen:hover{color:@t1@}\n.rk{color:@t1@}\n#tabs a{color:@t3@}\n#tabs a:hover{color:@t1@}\n#tabs a.on{background:@bord@;color:@t1@}\n.clk{background:@surf@;color:@t3@}\n.clk.on{color:@surf@}\n#toast{background:@surf@;color:@t1@}\n#prof{background:@bg@}\n.back{color:@t3@}\n.back:hover{color:@t1@}\n.pav2{background:@hov@}\n.psn{color:@t3@}\n.rc,.sc{background:@surf@}\n.rl{color:@t3@}\n.sc span{color:@t3@}\n.gr{background:@surf@}\n.gs{color:@t3@}\n.ge{color:@t3@;background:@surf@}\n.nm{background:@surf@;color:@t1@;border:1px solid @acc@}\n.caps{color:@t3@}\n.rnd,#rs{color:@t3@}\n#rs:hover{color:@t1@}\n.mo{background:@bg@;color:@t2@}\n.mo small{color:@t4@}\n.mo:hover{background:@line@}\n.mo.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.mo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.card{background:@surf@}\n.pav{background:@hov@}\n.pe{color:@t3@}\n.vsx{color:@t3@}\n#sub{color:@t3@}\n#next{border-bottom:3px solid @accd@;background:@acc@}\n#next:hover{background:@acch@}\n#ovx{background:@bord@;color:@t3@}\n#ovx:hover{background:@hov@;color:@t1@}\n#nxt{border-bottom:3px solid @accd@;background:@acc@}\n#nxt:hover{background:@acch@}\n#setpg{background:@bg@}\n#live{background:@bg@;color:@t1@}\n#live .lsub,#live .lsub a,#live .lcnt,#live .lvk,#live .lvc,#live .lm,#live .lm a{color:@t3@}\n#live .lrf{background:@bord@;color:@t1@}\n#live .lrf:hover{background:@hov@}\n#live .lq{background:@surf@;border-color:@bord@;color:@t1@}\n#live .lq::placeholder{color:@t4@}\n#live .lq:focus{border-color:@acc@}\n#live .lvr{background:@surf@}\n#live .lvr:hover{background:@alt@}\n#live .lvp{background:@hov@;color:@t3@}\n#live .lvd.fl{color:@t4@}\n#live .lvl{background:@acc@}\n#live .ltab{background:@surf@;color:@t3@}\n#live .ltab.on{background:@acc@;color:#fff}\n#live .lsec{color:@t3@}\n.spw h1{color:@t1@}\n.stn{background:@surf@;border:1px solid @bord@}\n.stn a{color:@t3@}\n.stn a:hover{color:@t1@;background:@bg@}\n.stn a.on{color:@t1@;background:@bord@}\n.spc h2{color:@t4@}\n.spc h2::after{background:@bord@}\n.sr{background:@surf@;border:1px solid @bord@;color:@t2@}\n.sr:hover{background:@alt@;border-color:@hov@}\n.sr:hover .sn b{color:@t1@}\n.sr .sp.i{color:@t4@}\n.sr.on .sp.i{color:@t1@}\n.sr .sn b{color:@t2@}\n.sr .sn small{color:@t4@}\n.sr.on{background:@accbg2@;border-color:@acc@;box-shadow:0 0 0 1px @acc@ inset}\n.sr.on .sn b{color:@t1@}\n.sr.on .sn small{color:@accsm@}\n.sr.on .rd{border-color:@acc@}\n.sr.on .rd::after{background:@acc@}\n.fps{background:@deep@;border-color:@bord@;color:@t1@}\n.fpc.on .fps{background:@acc@;border-color:@acc@}\n.fpt{background:@deep@;color:@t2@}\n.fvc{border-color:@bord@;color:@t2@}\n.fvc:hover{background:@bord@;color:@t1@}\n.fvc.on,.fvc.on:hover{background:@acc@;border-color:@acc@;color:#fff}\n.sr.cl input{border:2px solid @bord@}\n.st{color:@acch@}\n.bo,.po{background:@bg@;color:@t2@}\n.bo:hover,.po:hover{background:@line@}\n.bo.on,.po.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.po.on::after,.bo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E\") center/10px no-repeat}\n.cp2{background:@bg@;color:@t2@}\n.pcard{background:@surf@}\n.popt{background:@bord@;color:@t2@}\n.popt:hover{background:@acc@}\n#mv{background:@surf@}\n#mvh{border-bottom:1px solid @line@;background:@alt@}\n#mvh svg{stroke:@t3@}\nbody.botg:not(.rvon) #bdlg{background:@surf@}\nbody.botg:not(.rvon) #mvl{background:@surf@}\n#lby .lh{border-bottom:1px solid @line@;background:@alt@}\n#lby .lc{background:@hov@;border-color:@line@}\n#lby .lc:hover{background:@line@}\n#mvl{scrollbar-color:@hov@ transparent}\n#mvl::-webkit-scrollbar-thumb{background:@hov@}\n.mr:nth-child(even){background:@alt@}\n.mr i{color:@t4@}\n.mr b.cur{background:@cur@;color:@t1@}\n.mre{color:@t4@}\n#side{background:@surf@;border-right:1px solid @line@}\n#nav a{color:@t3@}\n#nav a:hover{background:@bg@;color:@t1@}\n#nav a.on{background:@bord@;color:@t1@}\n#sp{background:@bg@;color:@t1@}\n#sp:hover{background:@line@}\n#sp.on{background:@bord@}\n.spa{background:@hov@}\n.sps{color:@t3@}\n.spr{color:@t3@}\n#home{background:@bg@}\n.hk{color:@acch@}\n.hero p{color:@t2@}\n.hb{border-bottom:3px solid @accd@;background:@acc@}\n.hb:hover{background:@acch@}\n.hb.o{background:@bord@;border-bottom-color:@alt@}\n.hb.o:hover{background:@hov@}\n.hs .sub{color:@t3@}\n.tm{background:@surf@;color:@t1@}\n.tm:hover{background:@alt@}\n.tm.on{border-color:@acc@}\n.tm .tn{color:@t2@}\n.tm .tr{color:@t3@}\n.lr{background:@surf@}\n.lr.on{border-color:@acc@}\n.lr .t{color:@t3@}\n#home .mo{background:@surf@}\n#home .mo:hover{background:@alt@}\n#home .mo.on{background:@accbg@}\n.hf p{color:@t2@}\n.hf a{color:@acch@}\n.hfoot{border-top:1px solid @line@;color:@t4@}\n@media (max-width:760px){#side{border-bottom:1px solid @line@}}\n#admb{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n#admab{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n.ph{background:@surf@}\n.pw .back:hover{background:@surf@}\n.pst span{color:@t2@;background:@bg@}\n.rc.on{border-color:@acc@}\n.rg{color:@t4@}\n.rec{background:@surf@}\n.rech span{color:@t3@}\n.rech span em{color:@t1@}\n.bar3{background:@bord@}\n.leg{color:@t3@}\n.leg b{color:@t1@}\n.ftabs a{color:@t3@;background:@surf@}\n.ftabs a:hover{color:@t1@}\n.ftabs a.on{background:@acc@}\n.gr:hover{background:@alt@}\n#cons{background:@deep@;border-top:1px solid @line@}\n#cons p{color:@t2@}\n#cons ul{color:@t2@}\n#cons .cc2{border-left:1px solid @line@}\n#cons button{background:@acc@;border-bottom:3px solid @accd@}\n#cons button:hover{background:@acch@}\n#cons button.rj{background:@bord@;border-bottom-color:@alt@}\n#cons button.rj:hover{background:@hov@}\n@media (max-width:900px){#cons .cc2{border-top:1px solid @line@}}\n#cons .rm{color:@acch@}\n*{scrollbar-color:@hov@ transparent}\n#nf{background:@bg@}\n.nfs{color:@t3@}\n::-webkit-scrollbar-thumb{background:@hov@}\n::-webkit-scrollbar-thumb:hover{background:@thumbh@}\n.rvbtn{background:@bord@;color:@t3@}\n.rvbtn:hover{background:@hov@;color:@t1@}\n#rvbar{border-bottom:1px solid @line@;background:@alt@}\n#rvt{color:@t3@}\n#rvn{color:@t3@}\nbody.rvon #mvl .mr b[data-i]:not(.cur):hover{background:@line@}\n.tgr{background:@bg@}\n.tgr:hover{background:@line@}\n.tgr b{color:@t1@}\n.tgr small{color:@t4@}\n.tgs{background:@hov@}\n.tgs.on{background:@acc@}\n.so{background:@bg@;color:@t2@}\n.so small{color:@t4@}\n.so:hover{background:@line@}\n.so.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.so.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.sw{background:@surf@}\n.so.on .sw{background:@accbg2@}\n.sw i{background:@t4@}\n.so.on .sw i{background:@acch@}\n.simb:hover{color:@t1@;background:@bord@}\n.cssw textarea{background:@surf@;color:@t2@;border:1px solid @bord@}\n.cssw textarea:focus{border-color:@acc@}\n.cssb button{border:1px solid @bord@;background:@surf@;color:@t2@}\n.cssb button:hover{background:@bord@;color:@t1@}\n.cssb button.pr{background:@acc@;border-color:@acc@;border-bottom:3px solid @accd@}\n.cssb button.pr:hover{background:@acch@}\n.cssw small{color:@t4@}\n.rptb:hover{color:@t1@}\n#rpt .rpc{background:@surf@;border:1px solid @bord@}\n#rpt h3{color:@t1@}\n#rpt .rps{color:@t3@}\n#rpt label.rpo{color:@t2@}\n#rpt label.rpo:hover{background:@line@}\n#rpt label.rpo input{accent-color:@acc@}\n#rpt textarea{background:@bg@;color:@t2@;border:1px solid @bord@}\n#rpt .rpb button{background:@bord@;color:@t1@}\n#rpt .rpb button:hover{background:@hov@}\n#rpt .rpb button.rpgo{background:@acc@;border-bottom:3px solid @accd@}\n#rpt .rpb button.rpgo:hover{background:@acch@}\n#rpt .rpd svg{stroke:@acc@}\n#live{background:@bg@;color:@t1@}\n#live .lsub,#live .lsub a,#live .lvk,#live .lvc,#live .lcnt,#live .lm,#live .lm a{color:@t3@}\n#live .lrf{background:@bord@;color:@t1@}\n#live .lrf:hover{background:@hov@}\n#live .lq{background:@surf@;border:1px solid @bord@;color:@t1@}\n#live .lq::placeholder{color:@t4@}\n#live .lq:focus{border-color:@acc@}\n#live .lvr{background:@surf@}\n#live .lvr:hover{background:@alt@}\n#live .lvp{background:@hov@;color:@t3@}\n#live .lvn,#live .lvt{color:@t1@}\n#live .lvl{background:@acc@;color:#fff}\n#live .ldot{background:@acch@}\n#live .lvd.fl{color:@t4@}";
 const STY_P=[
 ['default','Default','The original LuaChess look',null,''],
 ['midnight','Midnight','Deep navy with an indigo accent',{"bg":"#1b213c","surf":"#151a2e","bord":"#283152","hov":"#374167","line":"#21294a","alt":"#191f38","deep":"#0e1220","cur":"#323a5d","thumbh":"#515a80","t1":"#ffffff","t2":"#c7cbdb","t3":"#a8acbd","t4":"#898d9f","acc":"#6366f1","acch":"#8a8cf4","accd":"#3d3f95","accbg":"#292f60","accbg2":"#22274f","accsm":"#a9abf7"},""],
@@ -1367,7 +1394,7 @@ const STY_P=[
 ['terminal','Terminal','Black and green, like an old console',{"bg":"#1c3b21","surf":"#162d19","bord":"#2a5030","hov":"#396540","line":"#234829","alt":"#1b371f","deep":"#0f1f12","cur":"#335b3a","thumbh":"#537f5a","t1":"#c8f7d4","t2":"#c7dbca","t3":"#a8bdab","t4":"#899f8d","acc":"#16a34a","acch":"#50ba77","accd":"#0e652e","accbg":"#1b5029","accbg2":"#164121","accsm":"#7fcc9b"},""]];
 function styCss(k){const p=STY_P.find(x=>x[0]===k);if(!p||!p[3])return'';const m=p[3];return '/* '+p[1]+' */\n'+STY_T.replace(/@(\w+)@/g,(w,t)=>m[t]!==undefined?m[t]:w)+p[4]+'\n'}
 let STY={id:'default',css:'',mine:''},styT=0;
-try{const d=JSON.parse(localStorage.getItem('chessStyle')||'null');if(d&&typeof d.css==='string'){STY.css=d.css;STY.mine=typeof d.mine==='string'?d.mine:'';STY.id=(d.id==='custom'||STY_P.some(x=>x[0]===d.id))?d.id:(d.css?'custom':'default')}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('chessStyle')||'null');if(d&&typeof d.css==='string'){STY.css=d.css;STY.mine=typeof d.mine==='string'?d.mine:'';STY.id=(d.id==='custom'||STY_P.some(x=>x[0]===d.id))?d.id:(d.css?'custom':'default');if(STY.id!=='custom'&&STY.id!=='default'&&!/[?&]nocss\b/.test(location.search)){STY.css=styCss(STY.id);styApply()}}}catch(e){}
 const FONT_P=[
 ['poppins','Poppins','Poppins','Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800','Friendly and geometric'],
 ['inter','Inter','Inter','Inter:ital,wght@0,300..800;1,300..800','Clean and neutral, made for screens'],
@@ -3575,44 +3602,126 @@ addEventListener('resize',size);size();tick();
 /* #live: FIDE players with live rating, name and photo, from 2700chess.com */
 (()=>{
 const el=document.getElementById('live'),BASE='https://2700chess.com/';
-let open=false,cache=null,busy=false;
+let open=false,sec=0,q='',timer=0,seq=0,found=null;
+const SECS=[['Classical','','standard'],['Rapid','rapid','rapid'],['Blitz','blitz','blitz'],['Juniors','juniors','standard'],['U16','u16','standard']];
+const cache={},busy={},failed={},searched={};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function shell(body){el.innerHTML='<div class="lw"><div class="lh1"><h1>Live</h1><button class="lrf" id="liveRf" type="button">Refresh</button></div><div class="lsub">Live FIDE ratings from <a href="'+BASE+'" target="_blank" rel="noopener">2700chess.com</a></div>'+body+'</div>';const b=el.querySelector('#liveRf');if(b)b.onclick=()=>load(true)}
-async function getHTML(){
-  const u=['https://corsproxy.io/?'+encodeURIComponent(BASE),'https://api.allorigins.win/raw?url='+encodeURIComponent(BASE),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(BASE),'https://thingproxy.freeboard.io/fetch/'+BASE];
+function shell(){
+  if(el.firstChild)return;
+  el.innerHTML='<div class="lw"><div class="lh1"><h1>Live</h1><button class="lrf" id="liveRf" type="button">Refresh</button></div><div class="lsub" id="liveS"></div><div class="ltabs">'+SECS.map((x,i)=>'<button class="ltab" type="button" data-sec="'+i+'">'+x[0]+'</button>').join('')+'</div><div class="ltool"><input class="lq" id="liveQ" type="search" placeholder="Search player or country" autocomplete="off" spellcheck="false"><span class="lcnt" id="liveN"></span></div><div id="liveL"></div><div class="lm" id="liveE" hidden></div><div id="liveX"></div></div>';
+  el.querySelector('#liveRf').onclick=()=>load(true);
+  el.querySelectorAll('.ltab').forEach(b=>b.onclick=()=>{sec=+b.dataset.sec;load(false)});
+  const inp=el.querySelector('#liveQ');inp.value=q;inp.oninput=()=>{q=inp.value;search()};
+}
+async function getHTML(url){
+  const u=['https://proxy.cors.dev/'+url,'https://corsproxy.io/?'+encodeURIComponent(url),'https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url),'https://thingproxy.freeboard.io/fetch/'+url];
   for(const x of u){try{const r=await fetch(x);if(!r.ok)continue;const t=await r.text();if(t&&t.length>2000)return t}catch(e){}}
   throw new Error('fetch');
 }
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+const CTRY={};
+('ad Andorra;ae United Arab Emirates|UAE;af Afghanistan;ag Antigua and Barbuda;al Albania;am Armenia;ao Angola;ar Argentina;at Austria;au Australia;aw Aruba;az Azerbaijan;ba Bosnia and Herzegovina|Bosnia Herzegovina;bb Barbados;bd Bangladesh;be Belgium;bf Burkina Faso;bg Bulgaria;bh Bahrain;bi Burundi;bj Benin;bm Bermuda;bn Brunei|Brunei Darussalam;bo Bolivia;br Brazil;bs Bahamas;bt Bhutan;bw Botswana;by Belarus;bz Belize;ca Canada;cd DR Congo|Democratic Republic of the Congo|Congo DR;cf Central African Republic;cg Congo|Republic of the Congo;ch Switzerland;ci Ivory Coast|Cote d Ivoire;cl Chile;cm Cameroon;cn China;co Colombia;cr Costa Rica;cu Cuba;cv Cape Verde|Cabo Verde;cw Curacao;cy Cyprus;cz Czech Republic|Czechia;de Germany;dj Djibouti;dk Denmark;dm Dominica;do Dominican Republic;dz Algeria;ec Ecuador;ee Estonia;eg Egypt;er Eritrea;es Spain;et Ethiopia;fi Finland;fj Fiji;fo Faroe Islands;fr France;ga Gabon;gb-eng England;gb-sct Scotland;gb-wls Wales;gb-nir Northern Ireland;gb United Kingdom|Great Britain|UK;gd Grenada;ge Georgia;gg Guernsey;gh Ghana;gi Gibraltar;gm Gambia|The Gambia;gn Guinea;gq Equatorial Guinea;gr Greece;gt Guatemala;gu Guam;gy Guyana;hk Hong Kong|Hong Kong China;hn Honduras;hr Croatia;ht Haiti;hu Hungary;id Indonesia;ie Ireland;il Israel;im Isle of Man;in India;iq Iraq;ir Iran|Islamic Republic of Iran;is Iceland;it Italy;je Jersey;jm Jamaica;jo Jordan;jp Japan;ke Kenya;kg Kyrgyzstan;kh Cambodia;km Comoros;kn Saint Kitts and Nevis|St Kitts and Nevis;kp North Korea;kr South Korea|Korea|Republic of Korea;kw Kuwait;ky Cayman Islands;kz Kazakhstan;la Laos;lb Lebanon;lc Saint Lucia|St Lucia;li Liechtenstein;lk Sri Lanka;lr Liberia;ls Lesotho;lt Lithuania;lu Luxembourg;lv Latvia;ly Libya;ma Morocco;mc Monaco;md Moldova|Republic of Moldova;me Montenegro;mg Madagascar;mk North Macedonia|Macedonia;ml Mali;mm Myanmar;mn Mongolia;mo Macau|Macao;mr Mauritania;ms Montserrat;mt Malta;mu Mauritius;mv Maldives;mw Malawi;mx Mexico;my Malaysia;mz Mozambique;na Namibia;ne Niger;ng Nigeria;ni Nicaragua;nl Netherlands|The Netherlands|Holland;no Norway;np Nepal;nr Nauru;nz New Zealand;om Oman;pa Panama;pe Peru;pg Papua New Guinea;ph Philippines;pk Pakistan;pl Poland;pr Puerto Rico;ps Palestine;pt Portugal;py Paraguay;qa Qatar;ro Romania;rs Serbia;ru Russia|Russian Federation;rw Rwanda;sa Saudi Arabia;sb Solomon Islands;sc Seychelles;sd Sudan;se Sweden;sg Singapore;si Slovenia;sk Slovakia;sl Sierra Leone;sm San Marino;sn Senegal;so Somalia;sr Suriname;ss South Sudan;st Sao Tome and Principe;sv El Salvador;sy Syria;sz Eswatini|Swaziland;td Chad;tg Togo;th Thailand;tj Tajikistan;tl Timor-Leste|East Timor;tm Turkmenistan;tn Tunisia;to Tonga;tr Turkey|Turkiye;tt Trinidad and Tobago;tw Chinese Taipei|Taiwan;tz Tanzania;ua Ukraine;ug Uganda;us United States of America|United States|USA;uy Uruguay;uz Uzbekistan;vc Saint Vincent and the Grenadines|St Vincent and the Grenadines;ve Venezuela;vg British Virgin Islands;vi US Virgin Islands|United States Virgin Islands;vn Vietnam|Viet Nam;vu Vanuatu;ws Samoa;xk Kosovo;ye Yemen;za South Africa;zm Zambia;zw Zimbabwe').split(';').forEach(x=>{const k=x.indexOf(' ');x.slice(k+1).split('|').forEach(n=>{CTRY[norm(n)]=x.slice(0,k)})});
+const ini=n=>{const p=String(n).split(',').map(t=>t.trim());return ((p[1]||'').charAt(0)+(p[0]||'').charAt(0))||String(n).charAt(0)};
+function flagHTML(p){const c=CTRY[norm(p.country||'')];const src=c?'https://flagcdn.com/w40/'+c+'.png':p.flag;if(!src)return '';return '<img class="lvf" src="'+esc(src)+'"'+(c?' srcset="https://flagcdn.com/w80/'+c+'.png 2x"':'')+' alt="" loading="lazy" referrerpolicy="no-referrer">'}
 function parse(html){
   const d=new DOMParser().parseFromString(html,'text/html'),res=[],seen=new Set();
   const abs=u=>{try{return new URL(u,BASE).href}catch(e){return ''}};
-  const imgOf=r=>{const i=r.querySelector('img');if(!i)return '';let s=i.getAttribute('src')||i.getAttribute('data-src')||'';if(!s||/^data:/.test(s)){const ss=i.getAttribute('data-src')||i.getAttribute('data-lazy-src')||'';if(ss)s=ss}return s?abs(s):''};
+  const isFlag=i=>/flag/i.test((i.getAttribute('src')||'')+' '+(i.getAttribute('class')||'')+' '+(i.getAttribute('alt')||''));
+  const srcOf=i=>{let s=i.getAttribute('src')||'';if(!s||/^data:/.test(s))s=i.getAttribute('data-src')||i.getAttribute('data-lazy-src')||'';return s&&!/^data:/.test(s)?abs(s):''};
   d.querySelectorAll('tr').forEach(r=>{
-    const cells=[...r.querySelectorAll('td,th')].map(c=>c.textContent.trim());
-    let rating=null;for(const c of cells){const m=c.match(/^(\d{4})(?:\.\d+)?$/);if(m&&+m[1]>=1500&&+m[1]<=3000){rating=c;break}}
-    if(rating===null)return;
+    const tds=[...r.querySelectorAll('td,th')],cells=tds.map(c=>c.textContent.replace(/\s+/g,' ').trim());
+    let ri=-1;for(let k=0;k<cells.length;k++){const m=cells[k].match(/^(\d{4})(?:\.\d+)?$/);if(m&&+m[1]>=1500&&+m[1]<=3000){ri=k;break}}
+    if(ri<0)return;
     const as=[...r.querySelectorAll('a')].filter(a=>a.textContent.trim());
     const a=as.find(a=>/player/i.test(a.getAttribute('href')||''))||as[0];
     if(!a)return;
-    const name=a.textContent.replace(/\s+/g,' ').trim();
+    let name=a.textContent.replace(/\s+/g,' ').trim();
+    const dup=name.match(/^(.+?)\s+\1$/);if(dup)name=dup[1];
     if(!name||seen.has(name))return;seen.add(name);
-    res.push({name,rating:Math.round(parseFloat(rating)),photo:imgOf(r)});
+    const ni=tds.findIndex(td=>td.contains(a));
+    let ci=-1,country='';
+    for(let k=Math.max(ni,0)+1;k<ri;k++){const t=cells[k];if(t&&/[A-Za-z]{3,}/.test(t)){ci=k;country=t;break}}
+    const imgs=[...r.querySelectorAll('img')];
+    const photoI=imgs.find(i=>!isFlag(i)&&!(ci>=0&&tds[ci].contains(i)));
+    const flagI=ci>=0?tds[ci].querySelector('img'):imgs.find(isFlag);
+    const dm=(cells[ri+1]||'').replace(/[−–—]/g,'-').match(/^([+-])\s*(\d+(?:\.\d+)?)$/);
+    res.push({name,title:(cells.find(t=>/^(?:GM|IM|FM|CM|WGM|WIM|WFM|WCM)$/.test(t))||''),rating:parseFloat(cells[ri]),photo:photoI?srcOf(photoI):'',country,flag:flagI?srcOf(flagI):'',delta:dm?(dm[1]==='-'?-1:1)*parseFloat(dm[2]):0,live:cells.slice(0,Math.max(ni,0)).some(t=>/^live$/i.test(t))});
   });
   res.sort((x,y)=>y.rating-x.rating);
   return res;
 }
-function render(list){
-  if(!list.length){shell('<div class="lm">No players found.</div>');return}
-  shell(list.map((p,i)=>'<div class="lr"><span class="lk">'+(i+1)+'</span><span class="lp">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(p.name.charAt(0)))+'</span><span class="ln">'+esc(p.name)+'</span><span class="le">'+p.rating+'</span></div>').join(''));
-  el.querySelectorAll('.lp img').forEach(im=>im.addEventListener('error',()=>{const sp=im.parentNode;const n=im.closest('.lr').querySelector('.ln').textContent;sp.textContent=n.charAt(0)}));
+const FED={};
+'AFG af ALB al ALG dz AND ad ANG ao ANT ag ARG ar ARM am ARU aw AUS au AUT at AZE az BAH bs BAN bd BAR bb BDI bi BEL be BER bm BHU bt BIH ba BIZ bz BLR by BOL bo BOT bw BRA br BRN bh BRU bn BUL bg BUR bf CAF cf CAM kh CAN ca CAY ky CGO cg CHA td CHI cl CHN cn CIV ci CMR cm COD cd COL co COM km CPV cv CRC cr CRO hr CUB cu CYP cy CZE cz DEN dk DJI dj DMA dm DOM do ECU ec EGY eg ENG gb-eng ERI er ESA sv ESP es EST ee ETH et FAI fo FIJ fj FIN fi FRA fr GAB ga GAM gm GCI gg GEO ge GEQ gq GER de GHA gh GRE gr GRN gd GUA gt GUM gu GUY gy HAI ht HKG hk HON hn HUN hu INA id IND in IOM im IRI ir IRL ie IRQ iq ISL is ISR il ISV vi ITA it IVB vg JAM jm JCI je JOR jo JPN jp KAZ kz KEN ke KGZ kg KOR kr KOS xk KSA sa KUW kw LAO la LAT lv LBA ly LBN lb LBR lr LCA lc LES ls LIE li LTU lt LUX lu MAC mo MAD mg MAR ma MAS my MAW mw MDA md MDV mv MEX mx MGL mn MKD mk MLI ml MLT mt MNC mc MNE me MOZ mz MRI mu MTN mr MYA mm NAM na NCA ni NED nl NEP np NGR ng NIG ne NOR no NRU nr NZL nz OMA om PAK pk PAN pa PAR py PER pe PHI ph PLE ps PLW pw PNG pg POL pl POR pt PUR pr QAT qa ROU ro RSA za RUS ru RWA rw SCO gb-sct SEN sn SEY sc SGP sg SKN kn SLE sl SLO si SMR sm SOL sb SOM so SRB rs SRI lk SSD ss STP st SUD sd SUI ch SUR sr SVK sk SWE se SWZ sz SYR sy TAN tz TGA to TJK tj TKM tm TLS tl TOG tg TPE tw TTO tt TUN tn TUR tr UAE ae UGA ug UKR ua URU uy USA us UZB uz VAN vu VEN ve VIE vn VIN vc WLS gb-wls YEM ye ZAM zm ZIM zw'.split(' ').forEach((c,i,a)=>{if(!(i%2))FED[c]=a[i+1]});
+function fedName(f){const c=FED[f];if(!c)return f==='FID'?'FIDE':f||'';const h={'gb-eng':'England','gb-sct':'Scotland','gb-wls':'Wales'}[c];if(h)return h;try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c.toUpperCase())}catch(e){return f}}
+const key=(name,iso)=>String(name).split(/[\s,]+/).map(norm).sort().join('')+'|'+(iso||'');
+function row(rank,cls,name,photo,flag,country,extra,rating,dl,title){
+  return '<div class="lvr" data-s="'+esc((name+' '+country).toLowerCase())+'"><span class="lvk'+cls+'">'+esc(rank)+'</span><span class="lvp" data-i="'+esc(ini(name))+'">'+(photo?'<img src="'+esc(photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(ini(name)))+'</span><span class="lvi"><span class="lvn">'+(title?'<span class="lvb">'+esc(title)+'</span>':'')+esc(name)+'</span><span class="lvc">'+flag+(country?'<span class="lvy">'+esc(country)+'</span>':'')+extra+'</span></span><span class="lve"><b class="lvt">'+rating+'</b>'+dl+'</span></div>';
 }
+function draw(){
+  shell();
+  const d=cache[sec],S=el.querySelector('#liveS'),L=el.querySelector('#liveL');
+  S.textContent='Live FIDE ratings'+(d?' · Updated '+d.stamp.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'');
+  el.querySelectorAll('.ltab').forEach((b,i)=>b.classList.toggle('on',i===sec));
+  if(d)L.innerHTML=d.list.map((p,i)=>{
+    const dl=p.delta?'<span class="lvd '+(p.delta>0?'up':'dn')+'">'+(p.delta>0?'+':'−')+Math.abs(p.delta).toFixed(1)+'</span>':'<span class="lvd fl">–</span>';
+    return row(i+1,i<3?' g'+(i+1):'',p.name,p.photo,flagHTML(p),p.country,p.live?'<span class="lvl">LIVE</span>':'',p.rating.toFixed(1),dl,p.title||'');
+  }).join('');
+  else if(failed[sec])L.innerHTML='<div class="lm">Couldn’t load the live ratings from 2700chess.com right now.<br><br><a href="'+BASE+SECS[sec][1]+'" target="_blank" rel="noopener">Open 2700chess.com</a></div>';
+  else L.innerHTML='<div class="lm">Loading live ratings…</div>';
+  apply();
+}
+const RK={},rq=[],rdone={};let rrun=0,rrt=0;
+async function rone(p){const u='https://ratings.fide.com/profile/'+p.id,L=[u,'https://proxy.cors.dev/'+u,'https://corsproxy.io/?'+encodeURIComponent(u),'https://api.allorigins.win/raw?url='+encodeURIComponent(u),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),'https://thingproxy.freeboard.io/fetch/'+u];for(const x of L){try{const r=await fetch(x);if(!r.ok)continue;const t=new DOMParser().parseFromString(await r.text(),'text/html').body.textContent.replace(/\s+/g,' '),m=t.match(/World Rank\s*Active players\s*(\d+)\s*All players\s*(\d+)/i);if(m){RK[p.id]=+m[1]>0?+m[1]:+m[2];return}}catch(e){}}RK[p.id]=0}
+function rpump(){while(rrun<3&&rq.length){const p=rq.shift();rrun++;rone(p).then(()=>{rrun--;clearTimeout(rrt);rrt=setTimeout(()=>{if(open)apply()},200);rpump()})}}
+function rkFill(L){L.forEach(p=>{if(!p.id||RK[p.id]!==undefined||rdone[p.id])return;rdone[p.id]=1;rq.push(p)});rpump()}
+function apply(){
+  const f=q.trim().toLowerCase(),N=el.querySelector('#liveN'),E=el.querySelector('#liveE'),X=el.querySelector('#liveX'),seen=new Set();
+  let n=0;
+  el.querySelectorAll('#liveL .lvr').forEach(r=>{const h=!!f&&r.dataset.s.indexOf(f)<0;r.style.display=h?'none':'';if(!h){n++;const p=cache[sec].list.find(p=>(p.name+' '+p.country).toLowerCase()===r.dataset.s);if(p)seen.add(key(p.name,CTRY[norm(p.country)]))}});
+  let msg='',out='';
+  if(f.length>=3){
+    if(!found)msg='Searching all FIDE players…';
+    else if(found.error)msg='Couldn’t search all FIDE players right now.';
+    else{
+      const rest=found.list.filter(p=>!seen.has(key(p.name,FED[p.federation])));rkFill(rest);
+      const k=SECS[sec][2];
+      out=rest.map(p=>{const c=FED[p.federation],ph=p.photo||{};
+        return row(!p.id?'':RK[p.id]===undefined?'…':RK[p.id]||'–',RK[p.id]>999?' sm':'',p.name,ph.small,c?flagHTML({country:'',flag:'https://flagcdn.com/w40/'+c+'.png'}):'',fedName(p.federation),ph.credit?'<span class="lvy">· Photo: '+esc(ph.credit)+'</span>':'',p[k]?String(p[k]):'–','<span class="lvd fl">'+(p[k]?'FIDE':'Unrated')+'</span>',p.title||'')}).join('');
+      if(out)out='<div class="lsec">All FIDE players · official '+(k==='standard'?'classical':k)+' rating</div>'+out;
+      n+=rest.length;
+      if(!n)msg='No players match your search.';
+    }
+  }else if(f&&!n&&cache[sec])msg='Type at least 3 letters to search all FIDE players.';
+  X.innerHTML=out;E.textContent=msg;E.hidden=!msg;
+  N.textContent=cache[sec]||n?n+(n===1?' player':' players'):'';
+}
+function search(){
+  clearTimeout(timer);const id=++seq,f=q.trim().toLowerCase();
+  found=searched[f]||null;apply();
+  if(f.length<3||found)return;
+  timer=setTimeout(async()=>{
+    let res;
+    try{const r=await fetch('https://lichess.org/api/fide/player?q='+encodeURIComponent(f));if(!r.ok)throw new Error(r.status);res=searched[f]={list:await r.json()}}
+    catch(e){res={error:true}}
+    if(id===seq){found=res;apply()}
+  },400);
+}
+el.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;if(t.classList.contains('lvf')){t.remove();return}const p=t.parentNode;if(p&&p.classList.contains('lvp'))p.textContent=p.dataset.i||''},true);
+const TT={},tq=[];let trun=0,trt=0;
+const tkey=n=>String(n).split(/[\s,]+/).map(norm).sort().join('');
+async function tone(p){try{const r=await fetch('https://lichess.org/api/fide/player?q='+encodeURIComponent(p.name));if(!r.ok)throw new Error(r.status);const L=await r.json(),kk=tkey(p.name),iso=CTRY[norm(p.country)],m=L.filter(x=>tkey(x.name)===kk),h=m.find(x=>FED[x.federation]===iso)||m[0];if(h&&h.title){TT[kk]=h.title;p.title=h.title}}catch(e){}}
+function tpump(){while(trun<4&&tq.length){const p=tq.shift();trun++;tone(p).then(()=>{trun--;clearTimeout(trt);trt=setTimeout(()=>{if(open)draw()},300);tpump()})}}
+function fillTitles(k){const d=cache[k];if(!d)return;d.list.forEach(p=>{const t=TT[tkey(p.name)];if(t&&!p.title)p.title=t});d.list.forEach(p=>{if(p.title||p.tq)return;p.tq=1;tq.push(p)});tpump()}
 async function load(force){
-  if(busy)return;
-  if(cache&&!force){render(cache);return}
-  busy=true;shell('<div class="lm">Loading live ratings…</div>');
-  try{const list=parse(await getHTML());if(!list.length)throw new Error('parse');cache=list;if(open)render(list)}
-  catch(e){if(open)shell('<div class="lm">Couldn’t load the live ratings from 2700chess.com right now.<br><br><a href="'+BASE+'" target="_blank" rel="noopener" style="color:#a7a6a2">Open 2700chess.com</a></div>')}
-  busy=false;
+  const k=sec;
+  if(force){delete cache[k];delete searched[q.trim().toLowerCase()]}
+  failed[k]=false;
+  if(cache[k]||busy[k]){draw();return}
+  busy[k]=true;draw();if(force)search();
+  try{const list=parse(await getHTML(BASE+SECS[k][1]));if(!list.length)throw new Error('parse');cache[k]={list,stamp:new Date()};fillTitles(k)}
+  catch(e){failed[k]=true}
+  busy[k]=false;
+  if(open&&sec===k)draw();
 }
 function openLive(){
   if(typeof homeOpen!=='undefined'&&homeOpen)closeHome();if(profOpen)closeProfile();if(setOpen)closeSet();if(nfOpen)closeNF();
