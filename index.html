@@ -3763,6 +3763,7 @@ function rkFill(L){L.forEach(p=>{if(!p.id||RK[p.id]!==undefined||rdone[p.id])ret
 const PER=30,more={};
 let pg=0;
 function moreFor(k){return k>2?null:more[k]||(more[k]={list:[],ids:new Set(),next:1,done:false,busy:false,fail:false})}
+function fcdn(fed,fi){const V=new Set(Object.values(CTRY)),T=[];const add=t=>{t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return;T.push(t);t.split(/[^A-Za-z-]+/).forEach(w=>w&&T.push(w))};add(fed&&fed.textContent);if(fi){add(fi.getAttribute('alt'));add(fi.getAttribute('title'));const u=(fi.getAttribute('src')||fi.getAttribute('data-src')||'').split(/[?#]/)[0].split('/').pop().replace(/\.[a-z0-9]+$/i,'');try{add(decodeURIComponent(u))}catch(e){add(u)}}for(const t of T){const c=CTRY[norm(t)]||FED[t.toUpperCase()]||(V.has(t.toLowerCase())?t.toLowerCase():'');if(c)return 'https://flagcdn.com/w40/'+c+'.png'}return ''}
 function parseMore(html,tc){
   const d=new DOMParser().parseFromString(html,'text/html'),res=[];
   d.querySelectorAll('tr').forEach(r=>{
@@ -3772,7 +3773,7 @@ function parseMore(html,tc){
     const title=t?t.textContent.trim():'';if(t)t.remove();
     const fed=r.querySelector('.player-intro__fed'),img=r.querySelector('img.fide-players__photo'),fi=fed&&fed.querySelector('img'),td=r.querySelectorAll('td')[{standard:1,rapid:2,blitz:3}[tc]];
     const src=i=>{const u=i&&(i.getAttribute('src')||i.getAttribute('data-src'));try{return u?new URL(u,'https://lichess.org/').href:''}catch(e){return ''}};
-    res.push({id:m[1],name:n.textContent.replace(/\s+/g,' ').trim(),title,country:fed?fed.textContent.replace(/\s+/g,' ').trim():'',photo:src(img),flag:src(fi),rating:td?td.textContent.trim():''});
+    res.push({id:m[1],name:n.textContent.replace(/\s+/g,' ').trim(),title,country:fed?fed.textContent.replace(/\s+/g,' ').trim():'',photo:src(img),flag:fcdn(fed,fi),rating:td?td.textContent.trim():''});
   });
   return res;
 }
