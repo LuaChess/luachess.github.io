@@ -659,6 +659,24 @@ body.botg:not(.rvon) #mvh{margin-bottom:-8px}
 #live .lpg button:disabled{opacity:.4;cursor:default}
 #live .lm{color:#a7a6a2;font-size:14px;padding:30px 0;text-align:center}
 #live .lm a{color:#a7a6a2;text-decoration:underline}
+#live .lgc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;background:#262421;border-radius:10px;padding:10px 14px;margin-bottom:8px}
+#live .lgc:hover{background:#2b2926}
+#live .lgd{min-width:0;display:flex;flex-direction:column;gap:7px}
+#live .lgq{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px;font-weight:600}
+#live .lgq .lgn2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#live .lgk{flex:none;width:12px;height:12px;border-radius:50%;box-sizing:border-box;color:#a7a6a2}
+#live .lgk.w{border:2px solid currentColor}
+#live .lgk.b{background:currentColor}
+#live .lvp.lga{width:34px;height:34px;border-radius:8px;font-size:13px;flex:none}
+#live .lgb{background:#3b82f6;color:#fff;border:0;font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#live .lgb:hover{filter:brightness(1.1)}
+#live[data-v="g"] #liveSec,#live[data-v="g"] .ltool,#live[data-v="g"] #liveL,#live[data-v="g"] #liveM,#live[data-v="g"] #liveE,#live[data-v="g"] #liveX,#live[data-v="g"] #liveP{display:none!important}
+#live[data-v="p"] #liveG{display:none}
+#live #liveV{margin-bottom:16px}
+#live .lgf{background:#262421;border-radius:10px;margin:-2px 0 10px;overflow:hidden}
+#live .lgf iframe{display:block;width:100%;height:min(70vh,520px);border:0;background:#1b1a18}
+#live .lgf .lgo{display:block;padding:10px 14px;font-size:13px;color:#a7a6a2}
+#live .lgf .lgo a{color:#a7a6a2;text-decoration:underline}
 @media (max-width:520px){#live .lvr{grid-template-columns:26px 44px minmax(0,1fr) auto;column-gap:10px;padding:8px 12px 8px 8px}#live .lvp{width:44px;height:44px}#live .lvn{font-size:15px}#live .lvt{font-size:18px}}
 </style><style id="luaCss"></style><script>try{if(!/[?&]nocss\b/.test(location.search)){const d=JSON.parse(localStorage.getItem('chessStyle')||'null');if(d&&typeof d.css==='string')document.getElementById('luaCss').textContent=d.css}}catch(e){}</script><script>
 /* Christmas days (10 Dec = testing day, remove it for release). Visiting on one of them unlocks the Gingerbread piece skin for good. */
@@ -1387,7 +1405,7 @@ function applyPieces(){if(simOpen)simAv();document.body.classList.toggle('blind'
 botPic();if(!myPic)showPic();updInfo();if(profOpen)renderProfile();{const hb=homeEl.querySelector('.hbd');if(hb)hb.innerHTML=homeBoard()}}
 const SETICO={board:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/><path d="M3 3h9v9H3zM12 12h9v9h-9z"/>',pieces:'<circle cx="12" cy="7" r="3"/><path d="M10 21l1-8h2l1 8M8.5 13h7M7 21h10"/>',mate:'<path d="M4 19h16M5 19L3 7l5 4 4-6 4 6 5-4-2 12"/>',move:'<path d="M5 12h14M13 6l6 6-6 6"/>',sound:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',check:'<path d="M12 3v10M8 8l4 5 4-5"/><circle cx="12" cy="18" r="2"/>',game:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',font:'<path d="M4 20L10 5l6 15M6.5 14h7M17 9h4M19 9v11"/>',style:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>'};
 /* settings > Style: custom CSS + preset styles (the original look is the "Default" preset) */
-const STY_T="html,body{background:@bg@;color:@t1@}\n.av{background:@hov@}\n.elo{color:@t3@}\n.pen{color:@t3@}\n.pen:hover{color:@t1@}\n.rk{color:@t1@}\n#tabs a{color:@t3@}\n#tabs a:hover{color:@t1@}\n#tabs a.on{background:@bord@;color:@t1@}\n.clk{background:@surf@;color:@t3@}\n.clk.on{color:@surf@}\n#toast{background:@surf@;color:@t1@}\n#prof{background:@bg@}\n.back{color:@t3@}\n.back:hover{color:@t1@}\n.pav2{background:@hov@}\n.psn{color:@t3@}\n.rc,.sc{background:@surf@}\n.rl{color:@t3@}\n.sc span{color:@t3@}\n.gr{background:@surf@}\n.gs{color:@t3@}\n.ge{color:@t3@;background:@surf@}\n.nm{background:@surf@;color:@t1@;border:1px solid @acc@}\n.caps{color:@t3@}\n.rnd,#rs{color:@t3@}\n#rs:hover{color:@t1@}\n.mo{background:@bg@;color:@t2@}\n.mo small{color:@t4@}\n.mo:hover{background:@line@}\n.mo.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.mo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.card{background:@surf@}\n.pav{background:@hov@}\n.pe{color:@t3@}\n.vsx{color:@t3@}\n#sub{color:@t3@}\n#next{border-bottom:3px solid @accd@;background:@acc@}\n#next:hover{background:@acch@}\n#ovx{background:@bord@;color:@t3@}\n#ovx:hover{background:@hov@;color:@t1@}\n#nxt{border-bottom:3px solid @accd@;background:@acc@}\n#nxt:hover{background:@acch@}\n#setpg{background:@bg@}\n#live{background:@bg@;color:@t1@}\n#live .lsub,#live .lsub a,#live .lcnt,#live .lvk,#live .lvc,#live .lm,#live .lm a{color:@t3@}\n#live .lrf{background:@bord@;color:@t1@}\n#live .lrf:hover{background:@hov@}\n#live .lq{background:@surf@;border-color:@bord@;color:@t1@}\n#live .lq::placeholder{color:@t4@}\n#live .lq:focus{border-color:@acc@}\n#live .lvr{background:@surf@}\n#live .lvr:hover{background:@alt@}\n#live .lvp{background:@hov@;color:@t3@}\n#live .lvd.fl{color:@t4@}\n#live .lvl{background:@acc@}\n#live .ltab{background:@surf@;color:@t3@}\n#live .ltab.on{background:@acc@;color:#fff}\n#live .lsec{color:@t3@}\n.spw h1{color:@t1@}\n.stn{background:@surf@;border:1px solid @bord@}\n.stn a{color:@t3@}\n.stn a:hover{color:@t1@;background:@bg@}\n.stn a.on{color:@t1@;background:@bord@}\n.spc h2{color:@t4@}\n.spc h2::after{background:@bord@}\n.sr{background:@surf@;border:1px solid @bord@;color:@t2@}\n.sr:hover{background:@alt@;border-color:@hov@}\n.sr:hover .sn b{color:@t1@}\n.sr .sp.i{color:@t4@}\n.sr.on .sp.i{color:@t1@}\n.sr .sn b{color:@t2@}\n.sr .sn small{color:@t4@}\n.sr.on{background:@accbg2@;border-color:@acc@;box-shadow:0 0 0 1px @acc@ inset}\n.sr.on .sn b{color:@t1@}\n.sr.on .sn small{color:@accsm@}\n.sr.on .rd{border-color:@acc@}\n.sr.on .rd::after{background:@acc@}\n.fps{background:@deep@;border-color:@bord@;color:@t1@}\n.fpc.on .fps{background:@acc@;border-color:@acc@}\n.fpt{background:@deep@;color:@t2@}\n.fvc{border-color:@bord@;color:@t2@}\n.fvc:hover{background:@bord@;color:@t1@}\n.fvc.on,.fvc.on:hover{background:@acc@;border-color:@acc@;color:#fff}\n.sr.cl input{border:2px solid @bord@}\n.st{color:@acch@}\n.bo,.po{background:@bg@;color:@t2@}\n.bo:hover,.po:hover{background:@line@}\n.bo.on,.po.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.po.on::after,.bo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E\") center/10px no-repeat}\n.cp2{background:@bg@;color:@t2@}\n.pcard{background:@surf@}\n.popt{background:@bord@;color:@t2@}\n.popt:hover{background:@acc@}\n#mv{background:@surf@}\n#mvh{border-bottom:1px solid @line@;background:@alt@}\n#mvh svg{stroke:@t3@}\nbody.botg:not(.rvon) #bdlg{background:@surf@}\nbody.botg:not(.rvon) #mvl{background:@surf@}\n#lby .lh{border-bottom:1px solid @line@;background:@alt@}\n#lby .lc{background:@hov@;border-color:@line@}\n#lby .lc:hover{background:@line@}\n#mvl{scrollbar-color:@hov@ transparent}\n#mvl::-webkit-scrollbar-thumb{background:@hov@}\n.mr:nth-child(even){background:@alt@}\n.mr i{color:@t4@}\n.mr b.cur{background:@cur@;color:@t1@}\n.mre{color:@t4@}\n#side{background:@surf@;border-right:1px solid @line@}\n#nav a{color:@t3@}\n#nav a:hover{background:@bg@;color:@t1@}\n#nav a.on{background:@bord@;color:@t1@}\n#sp{background:@bg@;color:@t1@}\n#sp:hover{background:@line@}\n#sp.on{background:@bord@}\n.spa{background:@hov@}\n.sps{color:@t3@}\n.spr{color:@t3@}\n#home{background:@bg@}\n.hk{color:@acch@}\n.hero p{color:@t2@}\n.hb{border-bottom:3px solid @accd@;background:@acc@}\n.hb:hover{background:@acch@}\n.hb.o{background:@bord@;border-bottom-color:@alt@}\n.hb.o:hover{background:@hov@}\n.hs .sub{color:@t3@}\n.tm{background:@surf@;color:@t1@}\n.tm:hover{background:@alt@}\n.tm.on{border-color:@acc@}\n.tm .tn{color:@t2@}\n.tm .tr{color:@t3@}\n.lr{background:@surf@}\n.lr.on{border-color:@acc@}\n.lr .t{color:@t3@}\n#home .mo{background:@surf@}\n#home .mo:hover{background:@alt@}\n#home .mo.on{background:@accbg@}\n.hf p{color:@t2@}\n.hf a{color:@acch@}\n.hfoot{border-top:1px solid @line@;color:@t4@}\n@media (max-width:760px){#side{border-bottom:1px solid @line@}}\n#admb{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n#admab{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n.ph{background:@surf@}\n.pw .back:hover{background:@surf@}\n.pst span{color:@t2@;background:@bg@}\n.rc.on{border-color:@acc@}\n.rg{color:@t4@}\n.rec{background:@surf@}\n.rech span{color:@t3@}\n.rech span em{color:@t1@}\n.bar3{background:@bord@}\n.leg{color:@t3@}\n.leg b{color:@t1@}\n.ftabs a{color:@t3@;background:@surf@}\n.ftabs a:hover{color:@t1@}\n.ftabs a.on{background:@acc@}\n.gr:hover{background:@alt@}\n#cons{background:@deep@;border-top:1px solid @line@}\n#cons p{color:@t2@}\n#cons ul{color:@t2@}\n#cons .cc2{border-left:1px solid @line@}\n#cons button{background:@acc@;border-bottom:3px solid @accd@}\n#cons button:hover{background:@acch@}\n#cons button.rj{background:@bord@;border-bottom-color:@alt@}\n#cons button.rj:hover{background:@hov@}\n@media (max-width:900px){#cons .cc2{border-top:1px solid @line@}}\n#cons .rm{color:@acch@}\n*{scrollbar-color:@hov@ transparent}\n#nf{background:@bg@}\n.nfs{color:@t3@}\n::-webkit-scrollbar-thumb{background:@hov@}\n::-webkit-scrollbar-thumb:hover{background:@thumbh@}\n.rvbtn{background:@bord@;color:@t3@}\n.rvbtn:hover{background:@hov@;color:@t1@}\n#rvbar{border-bottom:1px solid @line@;background:@alt@}\n#rvt{color:@t3@}\n#rvn{color:@t3@}\nbody.rvon #mvl .mr b[data-i]:not(.cur):hover{background:@line@}\n.tgr{background:@bg@}\n.tgr:hover{background:@line@}\n.tgr b{color:@t1@}\n.tgr small{color:@t4@}\n.tgs{background:@hov@}\n.tgs.on{background:@acc@}\n.so{background:@bg@;color:@t2@}\n.so small{color:@t4@}\n.so:hover{background:@line@}\n.so.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.so.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.sw{background:@surf@}\n.so.on .sw{background:@accbg2@}\n.sw i{background:@t4@}\n.so.on .sw i{background:@acch@}\n.simb:hover{color:@t1@;background:@bord@}\n.cssw textarea{background:@surf@;color:@t2@;border:1px solid @bord@}\n.cssw textarea:focus{border-color:@acc@}\n.cssb button{border:1px solid @bord@;background:@surf@;color:@t2@}\n.cssb button:hover{background:@bord@;color:@t1@}\n.cssb button.pr{background:@acc@;border-color:@acc@;border-bottom:3px solid @accd@}\n.cssb button.pr:hover{background:@acch@}\n.cssw small{color:@t4@}\n.rptb:hover{color:@t1@}\n#rpt .rpc{background:@surf@;border:1px solid @bord@}\n#rpt h3{color:@t1@}\n#rpt .rps{color:@t3@}\n#rpt label.rpo{color:@t2@}\n#rpt label.rpo:hover{background:@line@}\n#rpt label.rpo input{accent-color:@acc@}\n#rpt textarea{background:@bg@;color:@t2@;border:1px solid @bord@}\n#rpt .rpb button{background:@bord@;color:@t1@}\n#rpt .rpb button:hover{background:@hov@}\n#rpt .rpb button.rpgo{background:@acc@;border-bottom:3px solid @accd@}\n#rpt .rpb button.rpgo:hover{background:@acch@}\n#rpt .rpd svg{stroke:@acc@}\n#live{background:@bg@;color:@t1@}\n#live .lsub,#live .lsub a,#live .lvk,#live .lvc,#live .lcnt,#live .lm,#live .lm a{color:@t3@}\n#live .lrf{background:@bord@;color:@t1@}\n#live .lrf:hover{background:@hov@}\n#live .lq{background:@surf@;border:1px solid @bord@;color:@t1@}\n#live .lq::placeholder{color:@t4@}\n#live .lq:focus{border-color:@acc@}\n#live .lvr{background:@surf@}\n#live .lvr:hover{background:@alt@}\n#live .lvp{background:@hov@;color:@t3@}\n#live .lvn,#live .lvt{color:@t1@}\n#live .lvl{background:@acc@;color:#fff}\n#live .ldot{background:@acch@}\n#live .lvd.fl{color:@t4@}";
+const STY_T="html,body{background:@bg@;color:@t1@}\n.av{background:@hov@}\n.elo{color:@t3@}\n.pen{color:@t3@}\n.pen:hover{color:@t1@}\n.rk{color:@t1@}\n#tabs a{color:@t3@}\n#tabs a:hover{color:@t1@}\n#tabs a.on{background:@bord@;color:@t1@}\n.clk{background:@surf@;color:@t3@}\n.clk.on{color:@surf@}\n#toast{background:@surf@;color:@t1@}\n#prof{background:@bg@}\n.back{color:@t3@}\n.back:hover{color:@t1@}\n.pav2{background:@hov@}\n.psn{color:@t3@}\n.rc,.sc{background:@surf@}\n.rl{color:@t3@}\n.sc span{color:@t3@}\n.gr{background:@surf@}\n.gs{color:@t3@}\n.ge{color:@t3@;background:@surf@}\n.nm{background:@surf@;color:@t1@;border:1px solid @acc@}\n.caps{color:@t3@}\n.rnd,#rs{color:@t3@}\n#rs:hover{color:@t1@}\n.mo{background:@bg@;color:@t2@}\n.mo small{color:@t4@}\n.mo:hover{background:@line@}\n.mo.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.mo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.card{background:@surf@}\n.pav{background:@hov@}\n.pe{color:@t3@}\n.vsx{color:@t3@}\n#sub{color:@t3@}\n#next{border-bottom:3px solid @accd@;background:@acc@}\n#next:hover{background:@acch@}\n#ovx{background:@bord@;color:@t3@}\n#ovx:hover{background:@hov@;color:@t1@}\n#nxt{border-bottom:3px solid @accd@;background:@acc@}\n#nxt:hover{background:@acch@}\n#setpg{background:@bg@}\n#live{background:@bg@;color:@t1@}\n#live .lsub,#live .lsub a,#live .lcnt,#live .lvk,#live .lvc,#live .lm,#live .lm a{color:@t3@}\n#live .lrf{background:@bord@;color:@t1@}\n#live .lrf:hover{background:@hov@}\n#live .lq{background:@surf@;border-color:@bord@;color:@t1@}\n#live .lq::placeholder{color:@t4@}\n#live .lq:focus{border-color:@acc@}\n#live .lvr{background:@surf@}\n#live .lvr:hover{background:@alt@}\n#live .lvp{background:@hov@;color:@t3@}\n#live .lvd.fl{color:@t4@}\n#live .lvl{background:@acc@}\n#live .ltab{background:@surf@;color:@t3@}\n#live .ltab.on{background:@acc@;color:#fff}\n#live .lsec{color:@t3@}\n.spw h1{color:@t1@}\n.stn{background:@surf@;border:1px solid @bord@}\n.stn a{color:@t3@}\n.stn a:hover{color:@t1@;background:@bg@}\n.stn a.on{color:@t1@;background:@bord@}\n.spc h2{color:@t4@}\n.spc h2::after{background:@bord@}\n.sr{background:@surf@;border:1px solid @bord@;color:@t2@}\n.sr:hover{background:@alt@;border-color:@hov@}\n.sr:hover .sn b{color:@t1@}\n.sr .sp.i{color:@t4@}\n.sr.on .sp.i{color:@t1@}\n.sr .sn b{color:@t2@}\n.sr .sn small{color:@t4@}\n.sr.on{background:@accbg2@;border-color:@acc@;box-shadow:0 0 0 1px @acc@ inset}\n.sr.on .sn b{color:@t1@}\n.sr.on .sn small{color:@accsm@}\n.sr.on .rd{border-color:@acc@}\n.sr.on .rd::after{background:@acc@}\n.fps{background:@deep@;border-color:@bord@;color:@t1@}\n.fpc.on .fps{background:@acc@;border-color:@acc@}\n.fpt{background:@deep@;color:@t2@}\n.fvc{border-color:@bord@;color:@t2@}\n.fvc:hover{background:@bord@;color:@t1@}\n.fvc.on,.fvc.on:hover{background:@acc@;border-color:@acc@;color:#fff}\n.sr.cl input{border:2px solid @bord@}\n.st{color:@acch@}\n.bo,.po{background:@bg@;color:@t2@}\n.bo:hover,.po:hover{background:@line@}\n.bo.on,.po.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.po.on::after,.bo.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E\") center/10px no-repeat}\n.cp2{background:@bg@;color:@t2@}\n.pcard{background:@surf@}\n.popt{background:@bord@;color:@t2@}\n.popt:hover{background:@acc@}\n#mv{background:@surf@}\n#mvh{border-bottom:1px solid @line@;background:@alt@}\n#mvh svg{stroke:@t3@}\nbody.botg:not(.rvon) #bdlg{background:@surf@}\nbody.botg:not(.rvon) #mvl{background:@surf@}\n#lby .lh{border-bottom:1px solid @line@;background:@alt@}\n#lby .lc{background:@hov@;border-color:@line@}\n#lby .lc:hover{background:@line@}\n#mvl{scrollbar-color:@hov@ transparent}\n#mvl::-webkit-scrollbar-thumb{background:@hov@}\n.mr:nth-child(even){background:@alt@}\n.mr i{color:@t4@}\n.mr b.cur{background:@cur@;color:@t1@}\n.mre{color:@t4@}\n#side{background:@surf@;border-right:1px solid @line@}\n#nav a{color:@t3@}\n#nav a:hover{background:@bg@;color:@t1@}\n#nav a.on{background:@bord@;color:@t1@}\n#sp{background:@bg@;color:@t1@}\n#sp:hover{background:@line@}\n#sp.on{background:@bord@}\n.spa{background:@hov@}\n.sps{color:@t3@}\n.spr{color:@t3@}\n#home{background:@bg@}\n.hk{color:@acch@}\n.hero p{color:@t2@}\n.hb{border-bottom:3px solid @accd@;background:@acc@}\n.hb:hover{background:@acch@}\n.hb.o{background:@bord@;border-bottom-color:@alt@}\n.hb.o:hover{background:@hov@}\n.hs .sub{color:@t3@}\n.tm{background:@surf@;color:@t1@}\n.tm:hover{background:@alt@}\n.tm.on{border-color:@acc@}\n.tm .tn{color:@t2@}\n.tm .tr{color:@t3@}\n.lr{background:@surf@}\n.lr.on{border-color:@acc@}\n.lr .t{color:@t3@}\n#home .mo{background:@surf@}\n#home .mo:hover{background:@alt@}\n#home .mo.on{background:@accbg@}\n.hf p{color:@t2@}\n.hf a{color:@acch@}\n.hfoot{border-top:1px solid @line@;color:@t4@}\n@media (max-width:760px){#side{border-bottom:1px solid @line@}}\n#admb{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n#admab{background:@surf@;border:1.5px solid @acc@;color:@acch@}\n.ph{background:@surf@}\n.pw .back:hover{background:@surf@}\n.pst span{color:@t2@;background:@bg@}\n.rc.on{border-color:@acc@}\n.rg{color:@t4@}\n.rec{background:@surf@}\n.rech span{color:@t3@}\n.rech span em{color:@t1@}\n.bar3{background:@bord@}\n.leg{color:@t3@}\n.leg b{color:@t1@}\n.ftabs a{color:@t3@;background:@surf@}\n.ftabs a:hover{color:@t1@}\n.ftabs a.on{background:@acc@}\n.gr:hover{background:@alt@}\n#cons{background:@deep@;border-top:1px solid @line@}\n#cons p{color:@t2@}\n#cons ul{color:@t2@}\n#cons .cc2{border-left:1px solid @line@}\n#cons button{background:@acc@;border-bottom:3px solid @accd@}\n#cons button:hover{background:@acch@}\n#cons button.rj{background:@bord@;border-bottom-color:@alt@}\n#cons button.rj:hover{background:@hov@}\n@media (max-width:900px){#cons .cc2{border-top:1px solid @line@}}\n#cons .rm{color:@acch@}\n*{scrollbar-color:@hov@ transparent}\n#nf{background:@bg@}\n.nfs{color:@t3@}\n::-webkit-scrollbar-thumb{background:@hov@}\n::-webkit-scrollbar-thumb:hover{background:@thumbh@}\n.rvbtn{background:@bord@;color:@t3@}\n.rvbtn:hover{background:@hov@;color:@t1@}\n#rvbar{border-bottom:1px solid @line@;background:@alt@}\n#rvt{color:@t3@}\n#rvn{color:@t3@}\nbody.rvon #mvl .mr b[data-i]:not(.cur):hover{background:@line@}\n.tgr{background:@bg@}\n.tgr:hover{background:@line@}\n.tgr b{color:@t1@}\n.tgr small{color:@t4@}\n.tgs{background:@hov@}\n.tgs.on{background:@acc@}\n.so{background:@bg@;color:@t2@}\n.so small{color:@t4@}\n.so:hover{background:@line@}\n.so.on{border-color:@acc@;color:@t1@;background:@accbg@}\n.so.on::after{background:@acc@ url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 9 9-17'/%3E%3C/svg%3E\") center/10px no-repeat}\n.sw{background:@surf@}\n.so.on .sw{background:@accbg2@}\n.sw i{background:@t4@}\n.so.on .sw i{background:@acch@}\n.simb:hover{color:@t1@;background:@bord@}\nbody.lvan #simA.simb,body.lvan #simA.simb:hover{color:@t1@;background:@bord@}\nbody.lvw #simA.simb:hover{color:@t1@;background:@bord@}\n.cssw textarea{background:@surf@;color:@t2@;border:1px solid @bord@}\n.cssw textarea:focus{border-color:@acc@}\n.cssb button{border:1px solid @bord@;background:@surf@;color:@t2@}\n.cssb button:hover{background:@bord@;color:@t1@}\n.cssb button.pr{background:@acc@;border-color:@acc@;border-bottom:3px solid @accd@}\n.cssb button.pr:hover{background:@acch@}\n.cssw small{color:@t4@}\n.rptb:hover{color:@t1@}\n#rpt .rpc{background:@surf@;border:1px solid @bord@}\n#rpt h3{color:@t1@}\n#rpt .rps{color:@t3@}\n#rpt label.rpo{color:@t2@}\n#rpt label.rpo:hover{background:@line@}\n#rpt label.rpo input{accent-color:@acc@}\n#rpt textarea{background:@bg@;color:@t2@;border:1px solid @bord@}\n#rpt .rpb button{background:@bord@;color:@t1@}\n#rpt .rpb button:hover{background:@hov@}\n#rpt .rpb button.rpgo{background:@acc@;border-bottom:3px solid @accd@}\n#rpt .rpb button.rpgo:hover{background:@acch@}\n#rpt .rpd svg{stroke:@acc@}\n#live{background:@bg@;color:@t1@}\n#live .lsub,#live .lsub a,#live .lvk,#live .lvc,#live .lcnt,#live .lm,#live .lm a{color:@t3@}\n#live .lrf{background:@bord@;color:@t1@}\n#live .lrf:hover{background:@hov@}\n#live .lq{background:@surf@;border:1px solid @bord@;color:@t1@}\n#live .lq::placeholder{color:@t4@}\n#live .lq:focus{border-color:@acc@}\n#live .lvr{background:@surf@}\n#live .lvr:hover{background:@alt@}\n#live .lvp{background:@hov@;color:@t3@}\n#live .lvn,#live .lvt{color:@t1@}\n#live .lvl{background:@acc@;color:#fff}\n#live .ldot{background:@acch@}\n#live .lvd.fl{color:@t4@}\n#live .lgc,#live .lgf{background:@surf@}\n#live .lgc:hover{background:@alt@}\n#live .lgs,#live .lgx,#live .lgf .lgo,#live .lgf .lgo a{color:@t3@}\n#live .lgb{background:@acc@}\n#live .lpg,#live .lpg span{color:@t3@}\n#live .lpg button{background:@bord@;color:@t1@}\n#live .lpg button:hover:not(:disabled){background:@hov@}";
 const STY_P=[
 ['default','Default','The original LuaChess look',null,''],
 ['midnight','Midnight','Deep navy with an indigo accent',{"bg":"#1b213c","surf":"#151a2e","bord":"#283152","hov":"#374167","line":"#21294a","alt":"#191f38","deep":"#0e1220","cur":"#323a5d","thumbh":"#515a80","t1":"#ffffff","t2":"#c7cbdb","t3":"#a8acbd","t4":"#898d9f","acc":"#6366f1","acch":"#8a8cf4","accd":"#3d3f95","accbg":"#292f60","accbg2":"#22274f","accsm":"#a9abf7"},""],
@@ -2027,6 +2045,7 @@ const CLS_IC=(c,b)=>`<circle cx="12" cy="12" r="11.5" fill="${c}"/>`+b;
 const CLS={
 brilliant:{n:'Brilliant',s:CLS_IC('#1baca6',CLS_EX(8.2)+CLS_EX(15.8))},
 great:{n:'Great move',s:CLS_IC('#5c8bb0',CLS_EX(12))},
+tricky:{n:'Tricky',s:CLS_IC('#7A66F4',CLS_EX(7.4)+CLS_QM(15.2))},
 best:{n:'Best move',s:CLS_IC('#81b64c','<polygon points="12,5 13.76,9.57 18.66,9.84 14.85,12.93 16.11,17.66 12,15 7.89,17.66 9.15,12.93 5.34,9.84 10.24,9.57" fill="#fff"/>')},
 excellent:{n:'Excellent',s:CLS_IC('#96bc4b','<path d="M7 11h2.5v8H7zM11 11l2.6-5.3c1.2-.2 2.200.8 2 2L15.3 10.5h2.8c1 0 1.700.9 1.500 1.900l-.9 4.600c-.2 1-1 1.700-2 1.700H11z" fill="#fff"/>')},
 good:{n:'Good',s:CLS_IC('#96af8b',`<path d="M7 12.5l3.300 3.300L17.500 8.500" ${CLS_W}/>`)},
@@ -2038,6 +2057,24 @@ blunder:{n:'Blunder',s:CLS_IC('#ca3431',CLS_QM(7.5)+CLS_QM(16.5))}};
 function clsIcon(c,st){const o=CLS[c];if(!o)return'';return o.u?`<img src="${o.u}" alt="${o.n}" title="${o.n}" style="${st}">`:`<svg viewBox="0 0 24 24" style="${st}"><title>${o.n}</title>${o.s}</svg>`}
 const CLS_V={p:1,n:3,b:3,r:5,q:9};
 const clsMat=(s,w)=>{let m=0;for(const p of s.b)if(p&&isW(p)===w)m+=CLS_V[p.toLowerCase()]||0;return m};
+/* Tricky: a Good move or Inaccuracy that is a sacrifice or tactical threat (fork / mate threat) while the best move is not. Retreats and simple recaptures do not count. */
+function clsTricky(R,k,bst,sac,after){if(after<=-250)return false;const s=R.L[k],m=R.V[k],pv=k>0?R.V[k-1]:null;
+const val=x=>x?(x.toLowerCase()==='k'?100:CLS_V[x.toLowerCase()]||0):0;
+const thr=(m,sc)=>{const w=s.t==='w',p=s.b[m.f],l=(m.p||p).toLowerCase();if(m.castle||l==='k')return false;
+const cap=!!s.b[m.t]||!!m.ep;
+if(!cap&&l!=='p'&&(w?(m.t>>3)>(m.f>>3):(m.t>>3)<(m.f>>3)))return false;
+if(cap&&pv&&pv.cap&&pv.t===m.t)return false;
+if(sc)return true;
+const ns=apply(s,m),q=ns.b[m.t],v=val(q),cv=cap?val(s.b[m.t]||(w?'p':'P')):0,opp=ns.t==='w',f2={...ns,t:s.t,ep:-1};
+const at=pseudo(ns).filter(x=>x.t===m.t&&x.cap).map(x=>val(ns.b[x.f]));
+if(v-cv>=2&&at.length&&(Math.min(...at)<v||!attacked(ns.b,m.t,w)))return true;
+let n=0;for(const x of pseudo(f2))if(x.f===m.t&&x.cap){const tv=val(ns.b[x.t]);if(tv>v||(tv>=3&&!attacked(ns.b,x.t,!w)))n++}
+if(n>=2)return true;
+if(!inCheck(ns,opp)){for(const x of legal(f2)){const n3=apply(f2,x);if(!legal(n3).length&&inCheck(n3,opp))return true}}
+return false};
+if(!thr(m,sac))return false;
+const bl=bst&&legal(s).find(x=>x.f===bst.f&&x.t===bst.t&&(x.p||'')===(bst.p||''));
+return !(bl&&thr(bl,false))}
 function rvCls(R,sc,bm,one){const N=R.L.length,out=[],cl=x=>Math.max(-600,Math.min(600,x)),el=[];
 for(let k=0;k<N-1;k++)el[k]=Math.max(0,cl(sc[k])-cl(-sc[k+1]));
 for(let k=0;k<N-1;k++){if(one[k]){out[k]='';continue}
@@ -2055,6 +2092,7 @@ else if(loss<60)c='good';
 else if(loss<150)c='inaccuracy';
 else if(loss<300)c=(pl>=150&&before>=150&&loss>=100)?'miss':'mistake';
 else c='blunder';
+if((c==='good'||c==='inaccuracy')&&clsTricky(R,k,b,sac,after))c='tricky';
 out[k]=c}
 R.cls=out}
 /* shows the icon next to each move in the move list and on the square the current move went to */
@@ -2387,7 +2425,7 @@ function renderNF(){let sq='';for(let i=0;i<16;i++)sq+=`<i class="${((i>>2)+(i&3
 nfEl.innerHTML=`<div class="nfw"><div class="nf4"><span>4</span><div class="nfk">${pieceHTML('K')}</div><span>4</span></div><div class="nfb">${sq}<div class="nfn"><div>${pieceHTML('N')}</div></div></div><div class="nft">Checkmate. This page doesn't exist.</div><p class="nfs">The link you followed leads to an empty square. The knight is still looking for it.</p><div class="hbtns" style="justify-content:center"><button class="hb" data-nav="home">Back to home</button><button class="hb o" data-nav="play">Play now</button></div></div>`}
 function openNF(){if(setOpen)closeSet();if(homeOpen)closeHome();if(profOpen)closeProfile();renderNF();nfOpen=true;nfEl.style.display='block';nfEl.scrollTop=0;try{if(location.hash!=='#404')history.replaceState(null,'',location.pathname+location.search+'#404')}catch(e){}navSync()}
 function closeNF(){nfOpen=false;nfEl.style.display='none';try{if(location.hash==='#404')history.replaceState(null,'',location.pathname+location.search)}catch(e){}navSync()}
-window.addEventListener('hashchange',()=>{const h=location.hash;if(h==='#404'||!(KNOWN_HASH.includes(h)||REV.test(h)))openNF();else if(nfOpen)closeNF()});
+window.addEventListener('hashchange',()=>{const h=location.hash;if(h==='#404'||!(KNOWN_HASH.includes(h)||REV.test(h)||/^#watch\//.test(h)))openNF();else if(nfOpen)closeNF()});
 /* sidebar + home */
 let homeOpen=false;const homeEl=$('home');
 function navSync(){const k=homeOpen?'home':profOpen?'profile':setOpen?'settings':simOpen?'sim':nfOpen?'':'play';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===k));if(simOpen&&!homeOpen&&!profOpen&&!setOpen&&!nfOpen&&location.hash!=='#simulation'&&!/^#review\//.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search+'#simulation')}catch(e){}}const sc=$('sp');if(sc)sc.classList.toggle('on',k==='profile')}
@@ -2468,7 +2506,7 @@ if(location.hash==='#home'||(!seenBefore&&!location.hash))openHome();
 if(location.hash==='#profile')openProfile();
 if(location.hash==='#settings')openSet();
 if(location.hash==='#simulation')openSim();
-{const rm=location.hash.match(REV);if(rm){if(!rvOpenId(+rm[1]))openNF()}else if(location.hash==='#404'||!KNOWN_HASH.includes(location.hash))openNF()}
+{const rm=location.hash.match(REV);if(rm){if(!rvOpenId(+rm[1]))openNF()}else if(location.hash==='#404'||!(KNOWN_HASH.includes(location.hash)||/^#watch\//.test(location.hash)))openNF()}
 /* puzzles (#puzzle): free chess training, each solved puzzle unlocks the next one */
 (()=>{
 const SQ=n=>(8-+n[1])*8+'abcdefgh'.indexOf(n[0]);
@@ -3615,12 +3653,15 @@ const cache={},busy={},failed={},searched={};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function shell(){
   if(el.firstChild)return;
-  el.innerHTML='<div class="lw"><div class="lh1"><h1>Live</h1><button class="lrf" id="liveRf" type="button">Refresh</button></div><div class="lsub" id="liveS"></div><div class="ltabs">'+SECS.map((x,i)=>'<button class="ltab" type="button" data-sec="'+i+'">'+x[0]+'</button>').join('')+'</div><div class="ltool"><input class="lq" id="liveQ" type="search" placeholder="Search player or country" autocomplete="off" spellcheck="false"><span class="lcnt" id="liveN"></span></div><div id="liveL"></div><div id="liveM"></div><div class="lm" id="liveE" hidden></div><div id="liveX"></div><div class="lpg" id="liveP" hidden><button type="button" id="livePrev" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="livePn"></span><button type="button" id="liveNext" title="Next page" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>';
+  el.innerHTML='<div class="lw"><div class="lh1"><h1>Live</h1><button class="lrf" id="liveRf" type="button">Refresh</button></div><div class="lsub" id="liveS"></div><div class="ltabs" id="liveV"><button class="ltab on" type="button" data-v="g">Live games</button><button class="ltab" type="button" data-v="p">Players</button></div><div id="liveG"></div><div class="ltabs" id="liveSec">'+SECS.map((x,i)=>'<button class="ltab" type="button" data-sec="'+i+'">'+x[0]+'</button>').join('')+'</div><div class="ltool"><input class="lq" id="liveQ" type="search" placeholder="Search player or country" autocomplete="off" spellcheck="false"><span class="lcnt" id="liveN"></span></div><div id="liveL"></div><div id="liveM"></div><div class="lm" id="liveE" hidden></div><div id="liveX"></div><div class="lpg" id="liveP" hidden><button type="button" id="livePrev" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="livePn"></span><button type="button" id="liveNext" title="Next page" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>';
   el.querySelector('#liveRf').onclick=()=>load(true);
   el.querySelector('#livePrev').onclick=()=>go(-1);
   el.querySelector('#liveNext').onclick=()=>go(1);
-  el.querySelectorAll('.ltab').forEach(b=>b.onclick=()=>{sec=+b.dataset.sec;pg=0;load(false)});
+  el.querySelectorAll('#liveSec .ltab').forEach(b=>b.onclick=()=>{sec=+b.dataset.sec;pg=0;load(false)});
+  el.dataset.v=el.dataset.v||'g';
+  el.querySelectorAll('#liveV .ltab').forEach(b=>b.onclick=()=>{el.dataset.v=b.dataset.v;el.querySelectorAll('#liveV .ltab').forEach(x=>x.classList.toggle('on',x===b));el.scrollTop=0});
   const inp=el.querySelector('#liveQ');inp.value=q;inp.oninput=()=>{q=inp.value;search()};
+  gInit();
 }
 async function getHTML(url){
   const u=['https://proxy.cors.dev/'+url,'https://corsproxy.io/?'+encodeURIComponent(url),'https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url),'https://thingproxy.freeboard.io/fetch/'+url];
@@ -3680,13 +3721,13 @@ const FED={};
 function fedName(f){const c=FED[f];if(!c)return f==='FID'?'FIDE':f||'';const h={'gb-eng':'England','gb-sct':'Scotland','gb-wls':'Wales'}[c];if(h)return h;try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c.toUpperCase())}catch(e){return f}}
 const key=(name,iso)=>String(name).split(/[\s,]+/).map(norm).sort().join('')+'|'+(iso||'');
 function row(rank,cls,name,photo,flag,country,extra,rating,dl,title,mv){
-  return '<div class="lvr" data-s="'+esc((name+' '+country).toLowerCase())+'"><span class="lvk'+cls+'">'+esc(rank)+(mv||'')+'</span><span class="lvp" data-i="'+esc(ini(name))+'">'+(photo?'<img src="'+esc(photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(ini(name)))+'</span><span class="lvi"><span class="lvn">'+(title?'<span class="lvb">'+esc(title)+'</span>':'')+esc(name)+'</span><span class="lvc">'+flag+(country?'<span class="lvy">'+esc(country)+'</span>':'')+extra+'</span></span><span class="lve"><b class="lvt">'+rating+'</b>'+dl+'</span></div>';
+  return '<div class="lvr" data-s="'+esc((name+' '+country).toLowerCase())+'"><span class="lvk'+cls+'">'+esc(rank)+(mv||'')+'</span><span class="lvp" data-i="'+esc(ini(name))+'">'+'<img src="'+esc(photo||'https://luachess.github.io/assets/noavatar.png')+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'https://luachess.github.io/assets/noavatar.png\'">'+'</span><span class="lvi"><span class="lvn">'+(title?'<span class="lvb">'+esc(title)+'</span>':'')+esc(name)+'</span><span class="lvc">'+flag+(country?'<span class="lvy">'+esc(country)+'</span>':'')+extra+'</span></span><span class="lve"><b class="lvt">'+rating+'</b>'+dl+'</span></div>';
 }
 function draw(){
   shell();
   const d=cache[sec],S=el.querySelector('#liveS'),L=el.querySelector('#liveL');
   S.textContent='Live FIDE ratings'+(d?' · Updated '+d.stamp.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'');
-  el.querySelectorAll('.ltab').forEach((b,i)=>b.classList.toggle('on',i===sec));
+  el.querySelectorAll('#liveSec .ltab').forEach((b,i)=>b.classList.toggle('on',i===sec));
   if(d)L.innerHTML=d.list.map((p,i)=>{
     const dl=p.delta?'<span class="lvd '+(p.delta>0?'up':'dn')+'">'+(p.delta>0?'+':'−')+Math.abs(p.delta).toFixed(1)+'</span>':'<span class="lvd fl">–</span>';
     return row(i+1,i<3?' g'+(i+1):'',p.name,p.photo,flagHTML(p),p.country,p.live?'<span class="lvl">LIVE</span>':'',p.rating.toFixed(1),dl,p.title||'',moveHTML(p.move));
@@ -3821,7 +3862,252 @@ navSync=function(){const r=_ns.apply(this,arguments);if(open)document.querySelec
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-nav]');if(!a)return;if(a.dataset.nav==='live'){e.preventDefault();openLive()}else if(open)closeLive()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#live'){if(!open)openLive()}else if(open){open=false;el.style.display='none';navSync()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closeLive()});
+/* Live games: boards from 2700chess.com/live */
+const G={list:null,busy:false,stamp:0,fail:false,open:-1,wired:false,total:0};
+function lparse(html){
+  const d=new DOMParser().parseFromString(html,'text/html');
+  const abs=u=>{try{return new URL(u,BASE+'live').href}catch(e){return ''}};
+  const fl=i=>/flag/i.test((i.getAttribute('src')||'')+' '+(i.getAttribute('data-src')||'')+' '+(i.getAttribute('class')||'')+' '+(i.getAttribute('alt')||''));
+  const FL=new Set([...d.querySelectorAll('img')].filter(fl));
+  const cnt=e=>[...e.querySelectorAll('img')].filter(i=>FL.has(i)).length;
+  const heads=[...d.querySelectorAll('h1,h2,h3,h4')];
+  const rowOf=i=>{let n=i;while(n.parentElement&&n.parentElement.tagName!=='BODY'&&cnt(n.parentElement)===1)n=n.parentElement;return n};
+  const info=row=>{
+    const im=[...row.querySelectorAll('img')].find(i=>FL.has(i));
+    const tw=d.createTreeWalker(row,4),tp=[];for(let n=tw.nextNode();n;n=tw.nextNode())tp.push(n.nodeValue);
+    let w=tp.join(' ').replace(/\s+/g,' ').trim().split(' '),res='';
+    while(w.length>1&&/^(½|1\/2|0|1|\*|\d{4}|[−–-])$/.test(w[w.length-1])){const t=w.pop();if(!res&&/^(½|1\/2|0|1|\*)$/.test(t))res=t}
+    let src=im.getAttribute('src')||'';if(!src||/^data:/.test(src))src=im.getAttribute('data-src')||'';
+    return {name:w.join(' '),flag:src?abs(src):'',res};
+  };
+  const seen=new Set(),out=[];let total=0;
+  FL.forEach(im=>{
+    const row=rowOf(im),card=row.parentElement;
+    if(!card||seen.has(card)||card.tagName==='BODY'||cnt(card)!==2)return;
+    seen.add(card);
+    const fi=[...card.querySelectorAll('img')].filter(i=>FL.has(i));
+    const r=fi.map(i=>info(rowOf(i)));
+    if(r.length!==2||!r[0].name||!r[1].name||r[0].name.length>60||r[1].name.length>60||!/[A-Za-z]/.test(r[0].name+r[1].name))return;
+    total++;
+    let a=card.closest('a[href]')||card.querySelector('a[href]');
+    if(!a&&card.parentElement&&cnt(card.parentElement)===2)a=card.parentElement.querySelector('a[href]');
+    let t='';for(const h of heads){if(h.compareDocumentPosition(card)&4)t=h.textContent.replace(/\s+/g,' ').trim()}
+    const fin=(r[0].res&&r[0].res!=='*')||(r[1].res&&r[1].res!=='*');
+    if(fin)return;
+    out.push({t,a:r[0],b:r[1],link:a?abs(a.getAttribute('href')):''});
+  });
+  return {list:out,total};
+}
+function gDecode(buf,ct){
+  const u8=new Uint8Array(buf);
+  let cs=(/charset=["']?([\w-]+)/i.exec(ct||'')||[])[1];
+  if(!cs){const head=new TextDecoder('windows-1252').decode(u8.slice(0,4096));cs=(/<meta[^>]+charset=["']?([\w-]+)/i.exec(head)||[])[1]}
+  let t;
+  try{t=new TextDecoder(cs||'utf-8').decode(u8)}catch(e){t=new TextDecoder('utf-8').decode(u8)}
+  if(t.indexOf('\uFFFD')>=0&&(!cs||/^utf-?8$/i.test(cs))){try{t=new TextDecoder('windows-1252').decode(u8)}catch(e){}}
+  if(/[\u00C2\u00C3][\u0080-\u00BF]/.test(t)&&!/[^\u0000-\u00ff]/.test(t)){try{t=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(t,c=>c.charCodeAt(0)))}catch(e){}}
+  return t;
+}
+async function gFetch(){
+  const url=BASE+'next/live',u=['https://proxy.cors.dev/'+url,'https://corsproxy.io/?'+encodeURIComponent(url),'https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url),'https://thingproxy.freeboard.io/fetch/'+url];
+  const CC={en:'gb-eng',sc:'gb-sct',wa:'gb-wls',wl:'gb-wls'};
+  const side=(g,w)=>{const c=String(g[w+'Country']||'').toLowerCase();return {name:g[w+'Player']||'',flag:c?'https://flagcdn.com/w40/'+(CC[c]||c)+'.png':'',iso:c?(CC[c]||c):'',res:''}};
+  const conv=(g,t)=>{
+    const m=/\s(1-0|0-1|1\/2-1\/2|\*)\s*$/.exec(g.title||''),res=m?m[1]:'',gu=(g.metadata&&g.metadata.gameurl)||'';
+    const e=/lichess\.org\/broadcast\/[^\/]+\/[^\/]+\/([A-Za-z0-9]{8})\/([A-Za-z0-9]{8})/.exec(gu);
+    const a=side(g,'white'),b=side(g,'black');
+    if(res&&res!=='*'){const r=res==='1/2-1/2'?['½','½']:res==='1-0'?['1','0']:['0','1'];a.res=r[0];b.res=r[1]}
+    return {t,a,b,link:gu,embed:e?'https://lichess.org/study/embed/'+e[1]+'/'+e[2]:'',fin:!!res&&res!=='*'};
+  };
+  for(const x of u){
+    try{
+      const r=await fetch(x);if(!r.ok)continue;
+      const j=JSON.parse(gDecode(await r.arrayBuffer(),r.headers.get('content-type')));
+      if(!Array.isArray(j))continue;
+      let total=0,live=[],firstT=null;
+      j.forEach(tn=>{const gs=(tn&&tn.games)||[];if(!gs.length)return;const l=gs.map(g=>conv(g,tn.title||''));total+=l.length;if(!firstT)firstT=l;l.forEach(o=>{if(!o.fin)live.push(o)})});
+      return {list:live.length?live:(firstT||[]),total};
+    }catch(e){}
+  }
+  throw new Error('fetch');
+}
+/* FIDE profile photos for the live games (same Lichess FIDE data the player list uses) */
+const GPs={},GPm={},GTs={},GPf={},gpQ=[];let gpRun=0,gpT=0;
+const gtok=n=>String(n).split(/[\s,]+/).map(norm).filter(Boolean);
+function gPhoto(name,iso){
+  const k=tkey(name);
+  if(!k)return Promise.resolve('');
+  if(!GPm[k])GPm[k]=(async()=>{
+    try{
+      const r=await fetch('https://lichess.org/api/fide/player?q='+encodeURIComponent(name));if(!r.ok)throw new Error(r.status);
+      const L=await r.json(),qt=gtok(name);delete GPf[k];
+      let m=L.filter(x=>tkey(x.name)===k);
+      if(!m.length)m=L.filter(x=>{const t=gtok(x.name);return qt.length>1&&qt.every(a=>t.includes(a))});
+      const h=(iso&&m.find(x=>FED[x.federation]===iso&&x.photo&&x.photo.small))||m.find(x=>x.photo&&x.photo.small)||m[0];
+      const u=(h&&h.photo&&h.photo.small)||'';if(u)GPs[k]=u;const tt=String((h&&h.title)||(m.find(x=>x.title)||{}).title||'').trim();if(/^[A-Za-z]{2,4}$/.test(tt))GTs[k]=tt.toUpperCase();return u;
+    }catch(e){delete GPm[k];GPf[k]=1;return ''}
+  })();
+  return GPm[k];
+}
+function gpPump(){
+  while(gpRun<2&&gpQ.length){
+    const j=gpQ.shift();gpRun++;
+    gPhoto(j.name,j.iso).then(u=>{gpRun--;if(!u&&GPf[tkey(j.name)]&&(j.t||0)<6){j.t=(j.t||0)+1;setTimeout(()=>{if(open){gpQ.push(j);gpPump()}},4000*j.t)}if(u||GTs[tkey(j.name)]){clearTimeout(gpT);gpT=setTimeout(()=>{if(open)gDraw()},200)}gpPump()});
+  }
+}
+function gPhotos(list){
+  (list||[]).forEach(x=>[x.a,x.b].forEach(p=>{if(!p||!p.name)return;const k=tkey(p.name);if(!k||GPs[k]||GPm[k]||p.pq)return;p.pq=1;gpQ.push({name:p.name,iso:p.iso})}));
+  gpPump();
+}
+window.lvFidePhoto=gPhoto;window.lvFidePhotoSync=n=>GPs[tkey(n)]||'';
+function gside(p,c){
+  const ph=GPs[tkey(p.name)]||'';
+  return '<div class="lgq"><span class="lvp lga" data-i="'+esc(ini(p.name))+'">'+'<img src="'+esc(ph||'https://luachess.github.io/assets/noavatar.png')+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'https://luachess.github.io/assets/noavatar.png\'">'+'</span>'+(p.flag?'<img class="lvf" src="'+esc(p.flag)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<span class="lgn2">'+(GTs[tkey(p.name)]?'<span class="lvb">'+esc(GTs[tkey(p.name)])+'</span>':'')+esc(p.name)+'</span>'+(p.res?'<span style="margin-left:auto;padding-left:8px;opacity:.7">'+esc(p.res)+'</span>':'')+'<i class="lgk '+c+'"></i></div>';
+}
+function gDraw(){
+  const g=el.querySelector('#liveG');if(!g)return;
+  const all='<a href="'+BASE+'live" target="_blank" rel="noopener">Open 2700chess.com/live</a>';
+  let h='';
+  if(!G.list)h+='<div class="lm" style="padding:14px 0">'+(G.fail?'Couldn’t load live games from 2700chess.com right now.<br><br>'+all:'Looking for live games…')+'</div>';
+  else if(!G.list.length)h+='<div class="lm" style="padding:14px 0">'+(G.total?'No live games are being played right now.':'Couldn’t read the live games list.<br><br>'+all)+'</div>';
+  else{
+    let last=null;
+    h+=G.list.map((x,i)=>{
+      const url=x.link||BASE+'live',head=x.t!==last&&x.t?'<div class="lsec" style="margin-top:14px;color:inherit;opacity:.8">'+esc(x.t)+'</div>':'';last=x.t;
+      return head+'<div class="lgc"><div class="lgd">'+gside(x.a,'w')+gside(x.b,'b')+'</div><button class="lgb" type="button" data-g="'+i+'">Watch</button></div>';
+    }).join('');
+  }
+  g.innerHTML=h;
+}
+async function gLoad(force){
+  if(G.busy)return;
+  if(!force&&G.stamp&&Date.now()-G.stamp<60000)return;
+  if(G.open>=0&&!force&&G.list)return;
+  G.busy=true;if(force)G.open=-1;
+  if(!G.list)gDraw();
+  try{const r=await gFetch();G.list=r.list;G.total=r.total;G.fail=false;G.stamp=Date.now();gPhotos(G.list)}
+  catch(e){G.fail=true}
+  G.busy=false;gDraw();
+}
+function gInit(){
+  const g=el.querySelector('#liveG');if(!g||g.dataset.w)return;g.dataset.w='1';
+  g.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lgb');if(!b)return;const i=+b.dataset.g,x=G.list&&G.list[i];if(!x)return;const m=/\/study\/embed\/([A-Za-z0-9]{8})\/([A-Za-z0-9]{8})/.exec(x.embed||'');if(m)location.hash='watch/'+m[1]+'/'+m[2];else window.open(x.link||BASE+'live','_blank','noopener')});
+  const rf=el.querySelector('#liveRf');if(rf)rf.addEventListener('click',()=>{G.stamp=0;gLoad(true)});
+  if(!G.wired){G.wired=true;setInterval(()=>{if(open)gLoad(false)},60000)}
+  gDraw();gLoad(false);
+}
 if(location.hash==='#live')openLive();
+})();
+</script>
+<script>
+/* #watch/<round>/<game>: a live game on our own board (same viewer as the game review). Moves come from the Lichess broadcast PGN feed and are polled while the game is running. */
+(()=>{
+const W=/^#watch\/([A-Za-z0-9]{8})\/([A-Za-z0-9]{8})$/;
+let lvAn=false,lvOn=false,lvTk=0,lvTimer=0,lvRid='',lvGid='',lvCur=null,lvG=null,lvDirty=false,lvFail=false;
+{const st=document.createElement('style');st.textContent='body.lvw.lvw:not(.simon) #tabs{display:none!important}body.lvw #rptB{display:none}body.lvw #simA{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:4px;border-radius:4px}body.lvan #simA{color:#fff;background:#3d3a37}body.lvw:not(.lvan) #evb{display:none}body.lvw #avP,body.lvw #avA{border-radius:10px}body.lvw .who .lvb{display:inline-block;background:#b33430;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:3px 5px;border-radius:4px;margin-right:6px;vertical-align:1px}';document.head.appendChild(st)}
+function lvSan(s,tok){
+  const t=tok.replace(/[+#!?]+$/,''),L=legal(s);
+  if(/^[0O]-[0O](-[0O])?$/.test(t)){const sd=t.length>3?2:1;return L.find(m=>m.castle===sd)||null}
+  const r=/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(?:=?([QRBNqrbn]))?$/.exec(t);if(!r)return null;
+  const pc=r[1]||'P',fl=r[2],rk=r[3],cap=!!r[4],to=r[5],pr=r[6]?r[6].toUpperCase():'';
+  const c=L.filter(m=>{if(m.castle||SQN(m.t)!==to)return false;if(s.b[m.f].toUpperCase()!==pc)return false;
+    if(fl&&'abcdefgh'[m.f&7]!==fl)return false;if(rk&&String(8-(m.f>>3))!==rk)return false;
+    if(pc==='P'&&!fl&&!cap&&(m.f&7)!==(m.t&7))return false;
+    if((m.p||'').toUpperCase()!==pr)return false;return true});
+  return c.length===1?c[0]:null}
+function lvParse(txt){
+  const H={};txt.replace(/^\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/gm,(m,k,v)=>{H[k]=v.replace(/\\(.)/g,'$1');return ''});
+  const body=txt.replace(/^\[.*\]\s*$/gm,' ');
+  const re=/\{[^}]*\}|;[^\n]*|\(|\)|\$\d+|\d+\.(?:\.\.)?|1-0|0-1|1\/2-1\/2|\*|[^\s{}();$]+/g;
+  if(H.FEN&&H.FEN.split(' ')[0]!=='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR')throw new Error('fen');
+  let s=newState(null),d=0,res=H.Result||'*',ok=true;const mv=[],clk=[];
+  let m;while((m=re.exec(body))){const t=m[0];
+    if(t==='(')d++;else if(t===')')d=Math.max(0,d-1);
+    else if(d>0)continue;
+    else if(t[0]==='{'){const c=/\[%clk\s+(\d+:\d{2}(?::\d{2})?)/.exec(t);if(c&&clk.length)clk[clk.length-1]=c[1]}
+    else if(t[0]===';'||t[0]==='$'||/^\d+\./.test(t))continue;
+    else if(t==='1-0'||t==='0-1'||t==='1/2-1/2'||t==='*'){res=t}
+    else if(ok){const x=lvSan(s,t);if(!x){ok=false;continue}mv.push([x.f,x.t,x.p||'']);clk.push('');s=apply(s,x)}}
+  return{H,mv,clk,res}}
+const lvName=(n,t)=>{n=String(n||'').trim();const i=n.indexOf(',');if(i>0)n=n.slice(i+1).trim()+' '+n.slice(0,i).trim();return (t?t+' ':'')+n};
+const lvTime=c=>c?c.replace(/^0:(\d{2}:\d{2})$/,'$1').replace(/^(\d+):(\d{2}):(\d{2})$/,(a,h,mm,ss)=>h==='0'?mm+':'+ss:a):'';
+function lvBase(h){const m=/^(?:\d+\/)?(\d+)/.exec(h.TimeControl||'');if(!m)return '';const t=+m[1],H=Math.floor(t/3600),M=Math.floor(t%3600/60),S=t%60,p=n=>String(n).padStart(2,'0');return H?H+':'+p(M)+':'+p(S):M+':'+p(S)}
+function lvLabel(){const g=lvG;if(!g)return lvFail?'Couldn\u2019t load this game \u00b7 retrying\u2026':'Loading live game\u2026';
+  const w=lvName(g.H.White,g.H.WhiteTitle)||'White',b=lvName(g.H.Black,g.H.BlackTitle)||'Black',r=g.res==='1/2-1/2'?'\u00bd\u2013\u00bd':g.res==='1-0'?'1\u20130':g.res==='0-1'?'0\u20131':'';
+  return (r?'':'\u25cf LIVE \u00b7 ')+w+' vs '+b+(r?' \u00b7 '+r:'')}
+function lvInfo(){const g=lvG,h=g?g.H:{};lvDirty=true;
+  {const nm=(e,raw,t,d)=>{const n=g?lvName(raw,''):'';e.innerHTML=(n&&t?'<span class="lvb">'+esc(String(t).trim())+'</span>':'')+esc(n||d)};nm($('nameP'),h.White,h.WhiteTitle,'White');nm($('nameA'),h.Black,h.BlackTitle,'Black')}
+  $('ownB').innerHTML='';simAv();lvPics();
+  $('eloP').textContent=h.WhiteElo&&h.WhiteElo!=='0'?'('+h.WhiteElo+')':'';$('eloA').textContent=h.BlackElo&&h.BlackElo!=='0'?'('+h.BlackElo+')':'';
+  $('rkP').style.display=$('rkA').style.display='none';
+  let cw=lvBase(h),cb=cw;if(g&&rvSt){for(let k=Math.min(rvIdx,g.clk.length)-1;k>=0;k--){if(g.clk[k]){if(k%2===0){if(cw===lvBase(h)||true){cw=lvTime(g.clk[k]);break}}}}
+    for(let k=Math.min(rvIdx,g.clk.length)-1;k>=0;k--){if(k%2===1&&g.clk[k]){cb=lvTime(g.clk[k]);break}}
+    if(rvIdx===0){cw=cb=lvBase(h)}else{let fw=false;for(let k=Math.min(rvIdx,g.clk.length)-1;k>=0;k--)if(k%2===0&&g.clk[k]){fw=true;break}if(!fw)cw=lvBase(h);let fb=false;for(let k=Math.min(rvIdx,g.clk.length)-1;k>=0;k--)if(k%2===1&&g.clk[k]){fb=true;break}if(!fb)cb=lvBase(h)}}
+  const P=$('clkP'),A=$('clkA');P.textContent=cw||'--:--';A.textContent=cb||'--:--';P.classList.remove('on','low');A.classList.remove('on','low');
+  $('rvt').textContent=lvLabel()}
+function lvEnd(){clearTimeout(lvTimer);lvTk++;const was=lvDirty;lvOn=false;lvDirty=false;lvCur=null;lvG=null;lvRid=lvGid='';lvAn=false;document.body.classList.remove('lvw','lvan');
+  if(was&&!simOpen){$('nameP').textContent=myName;updOwn();showPic();updInfo()}}
+async function lvFetch(r,g){const x=await fetch('https://lichess.org/api/study/'+r+'/'+g+'.pgn?clocks=true&comments=true&variations=false&_='+Date.now(),{cache:'no-store'});if(!x.ok)throw new Error(x.status);return x.text()}
+function lvApply(g){
+  const old=lvCur,prev=lvG;lvG=g;lvFail=false;
+  if(prev&&old&&g.res===prev.res&&g.mv.length<prev.mv.length)return;
+  const R=rvBuild(g.mv,null);if(!R){lvFail=true;lvInfo();return}
+  const same=prev&&old&&old.L.length===R.L.length&&prev.res===g.res;
+  if(same){lvInfo();return}
+  const inc=prev&&old&&old.L.length>1&&R.L.length>old.L.length&&prev.mv.every((a,i)=>a[0]===g.mv[i][0]&&a[1]===g.mv[i][1]&&a[2]===g.mv[i][2]);
+  if(inc&&rvOn&&rvSt===old){const was=rvIdx===old.L.length-1;lvAnStop();rvSt=R;lvCur=R;mvs=R.N;if(was)rvGo(R.L.length-1);else rvDecor();rvAcc(R);lvInfo()}
+  else{lvAnStop();lvCur=R;rvStart(R,true,'',true,null,false);lvInfo()}}
+async function lvPoll(tk){
+  if(tk!==lvTk||!lvOn)return;
+  if(!rvOn||rvSt!==lvCur){lvEnd();return}
+  try{const g=lvParse(await lvFetch(lvRid,lvGid));if(tk!==lvTk||!lvOn)return;lvApply(g)}
+  catch(e){if(tk!==lvTk||!lvOn)return;lvFail=true;if(!lvG)lvInfo()}
+  if(tk===lvTk&&lvOn&&(!lvG||lvG.res==='*'))lvTimer=setTimeout(()=>lvPoll(tk),lvG?2000:3000)}
+function openWatch(r,g){
+  if(lvOn&&rvOn&&lvRid===r&&lvGid===g)return;
+  if(lvOn)lvEnd();
+  lvTk++;const tk=lvTk;lvRid=r;lvGid=g;lvG=null;lvFail=false;lvOn=true;lvAn=false;document.body.classList.remove('lvan');document.body.classList.add('lvw');
+  const R0=rvBuild([],null);lvCur=R0;rvStart(R0,true,'',true,null,false);lvInfo();
+  lvPoll(tk)}
+/* FIDE photos of the two players on the board (falls back to the king icons) */
+function lvPics(){
+  const g=lvG;if(!g||!window.lvFidePhoto)return;
+  [['avI',g.H.White,0],['avA',g.H.Black,1]].forEach(([id,raw,sd])=>{
+    const n=lvName(raw,'');if(!n)return;
+    const put=u=>{if(!lvOn||lvG!==g)return;u=u||'https://luachess.github.io/assets/noavatar.png';const e=$(id);if(!e)return;
+      const im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';
+      im.onerror=()=>{im.onerror=null;im.src='https://luachess.github.io/assets/noavatar.png'};
+      im.src=u;if(id==='avI')e.className='img';e.innerHTML='';e.appendChild(im)};
+    const c=window.lvFidePhotoSync(n);
+    if(c)put(c);else window.lvFidePhoto(n,'').then(put);
+  });
+}
+/* analysis only runs after "Analyze game" is clicked, and any new move in the live game stops it */
+function lvAnHide(){const a=$('rvacc');if(a){a.style.display='none';a.textContent=''}}
+function lvAnStop(){lvAn=false;document.body.classList.remove('lvan');lvAnHide()}
+{const _ra=rvAcc;rvAcc=function(R){if(lvOn&&!lvAn){lvAnHide();return}return _ra.apply(this,arguments)}}
+function lvAnToggle(){
+  if(!lvOn||!rvOn||!lvCur||rvSt!==lvCur)return;
+  if(lvAn){
+    lvAnStop();
+    const R=lvG?rvBuild(lvG.mv,null):null;
+    if(R){lvCur=R;rvSt=R;mvs=R.N;rvDecor()}
+    return}
+  if(lvCur.L.length<2)return;
+  lvAn=true;document.body.classList.add('lvan');rvAcc(lvCur)}
+{const b=$('simA'),_h=b.onclick;b.onclick=function(){if(lvOn){lvAnToggle();return}return _h&&_h.apply(this,arguments)}}
+/* hooks into the review viewer */
+{const _ui=updInfo;updInfo=function(){const r=_ui.apply(this,arguments);if(lvOn){if(rvOn&&rvSt===lvCur)lvInfo();else lvEnd()}return r}}
+{const _re=rvExit;rvExit=function(ch){const w=lvOn;if(w){clearTimeout(lvTimer);lvTk++;lvOn=false}const r=_re.apply(this,arguments);
+  if(w){if(!simOpen){$('nameP').textContent=myName;updOwn();showPic()}lvDirty=false;lvCur=null;lvG=null;lvRid=lvGid='';lvAn=false;document.body.classList.remove('lvw','lvan');updInfo();showClk();
+    if(/^#watch\//.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}navSync()}return r}}
+{const _rl=rvLeave;rvLeave=function(){if(lvOn){location.hash='live';return}return _rl.apply(this,arguments)}}
+{const _ev=rvEval;rvEval=function(){const r=_ev.apply(this,arguments);if(lvOn){const a=$('rvacc');if(a&&a.innerHTML.indexOf('You played')>=0)a.innerHTML=a.innerHTML.replace('You played at','White played at').replace('Opponent played at','Black played at')}return r}}
+{const _ns=navSync;navSync=function(){const r=_ns.apply(this,arguments);if(lvOn)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav==='live'));return r}}
+/* a refresh restores the bot identity (random name + picture) asynchronously: while a live game is open it must not overwrite the real players */
+{const _bp=botPic;botPic=function(){if(lvOn){lvInfo();return}return _bp.apply(this,arguments)}}
+window.addEventListener('hashchange',()=>{const m=W.exec(location.hash);if(m)openWatch(m[1],m[2])});
+{const m=W.exec(location.hash);if(m)openWatch(m[1],m[2])}
 })();
 </script>
 </body></html>
